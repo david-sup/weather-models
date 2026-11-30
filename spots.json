@@ -1,0 +1,10 @@
+[
+  {"name": "Cabarete (DO)", "lat": 19.7498, "lon": -70.4083, "icao": "MDPP"},
+  {"name": "Dolní Branná (CZ)", "lat": 50.5932, "lon": 15.5938, "icao": "LKPD"},
+  {"name": "Lety u Dobříše (CZ)", "lat": 49.921, "lon": 14.2552, "icao": "LKPR"},
+  {"name": "Cumbuco (BR)", "lat": -3.63, "lon": -38.72, "icao": "SBFZ"},
+  {"name": "Tarifa (ES)", "lat": 36.0139, "lon": -5.607, "icao": "LEAG"},
+  {"name": "Caños de Meca (ES)", "lat": 36.1858, "lon": -6.0076, "icao": "LERT"},
+  {"name": "Le Morne (MU)", "lat": -20.4449, "lon": 57.3262, "icao": "FIMP"},
+  {"name": "Kiwengwa (Zanzibar, TZ)", "lat": -5.9896, "lon": 39.3768, "icao": "HTZA"}
+]
