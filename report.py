@@ -38,6 +38,7 @@ details{background:var(--card);border:1px solid var(--line);border-radius:8px;pa
 summary{cursor:pointer;font-weight:600;font-size:16px}
 .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:2px 4px 2px 0;font-size:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.grid>*{min-width:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
 .card h3{margin:0 0 2px}
 .chart{position:relative;height:240px}
@@ -77,8 +78,7 @@ function chart(id, type, labels, series, yTitle, extra) {
 
 function leadCharts() {
   const labels = D.leads.map(l => `~${24 * l} h ahead`);
-  for (const [key, title] of [['temp_mae', 'MAE °C (lower is better)'], ['wind_mae', 'MAE kn (lower is better)'],
-                              ['rain_acc', 'Hit rate % (higher is better)']]) {
+  for (const [key, title] of [['temp_mae', '°C'], ['wind_mae', 'kn'], ['rain_acc', '%']]) {
     chart('lead_' + key, 'bar', labels,
       D.models.map(m => ({name: m, data: D.leads.map(l => (D.overall[l][m] || {})[key] ?? null)})), title,
       key === 'rain_acc' ? {scales: {y: {min: 50, max: 100, title: {display: true, text: title}}, x: {grid: {display: false}}}} : null);
@@ -87,7 +87,7 @@ function leadCharts() {
 
 function spotCharts() {
   const labels = D.spots.map(s => s.short);
-  for (const [key, title] of [['temp_mae', 'Temp MAE °C'], ['wind_mae', 'Wind MAE kn'], ['rain_acc', 'Rain hit %']]) {
+  for (const [key, title] of [['temp_mae', '°C'], ['wind_mae', 'kn'], ['rain_acc', '%']]) {
     chart('spot_' + key, 'bar', labels,
       D.models.map(m => ({name: m, data: D.spots.map(s => (D.perSpot[s.name][m] || {})[key] ?? null)})), title,
       key === 'rain_acc' ? {scales: {y: {min: 50, max: 100, title: {display: true, text: title}}, x: {grid: {display: false}}}} : null);
