@@ -120,7 +120,7 @@ def spot_card(i, spot, up, stats):
                 f"wind {v['wind']:.1f} kn ({best['wind'][0]}), {v['temp']:.1f} °C ({best['temp'][0]}), "
                 f"rain {v['precip']:.1f} mm ({best['precip'][0]})'>"
                 f"<div class='t'>{hour:02d}</div><div class='w'>{v['wind']:.0f}</div><div class='k'>kn</div>"
-                f"<div class='tmp'>{v['temp']:.0f}°</div><div class='r{' on' if rain else ''}'>{rain}</div></div>")
+                f"<div class='tmp'>{round(v['temp']) + 0}°</div><div class='r{' on' if rain else ''}'>{rain}</div></div>")
         html.append("</div></div>")
     if not days:
         html.append("<p class='muted'>No forecast available.</p>")

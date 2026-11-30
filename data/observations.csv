@@ -1232,7 +1232,7 @@ Cabarete (DO),synop:78458,2026-11-28T15:00,30.0,5.83,0,0.0
 Cabarete (DO),metar:MDPP,2026-11-28T18:00,30.67,8.0,0,
 Cabarete (DO),synop:78458,2026-11-28T18:00,30.2,9.72,0,0.0
 Cabarete (DO),metar:MDPP,2026-11-28T21:00,28.0,7.67,0,
-Cabarete (DO),synop:78458,2026-11-28T21:00,28.8,11.66,0,0.0
+Cabarete (DO),synop:78458,2026-11-28T21:00,,,0,0.0
 Cabarete (DO),metar:MDPP,2026-11-29T00:00,25.0,0.0,0,
 Cabarete (DO),synop:78458,2026-11-29T00:00,25.6,0.0,0,0.0
 Cabarete (DO),synop:78458,2026-11-29T03:00,24.0,0.0,0,0.0
@@ -3251,7 +3251,7 @@ Cumbuco (BR),synop:82398,2026-11-28T15:00,32.2,19.0,0,0.0
 Cumbuco (BR),metar:SBFZ,2026-11-28T18:00,30.0,10.67,0,
 Cumbuco (BR),synop:82398,2026-11-28T18:00,30.1,12.0,,
 Cumbuco (BR),metar:SBFZ,2026-11-28T21:00,28.33,8.0,0,
-Cumbuco (BR),synop:82398,2026-11-28T21:00,28.5,9.0,0,0.0
+Cumbuco (BR),synop:82398,2026-11-28T21:00,,,0,0.0
 Cumbuco (BR),metar:SBFZ,2026-11-29T00:00,28.0,8.67,0,
 Cumbuco (BR),synop:82398,2026-11-29T00:00,28.0,9.0,,
 Cumbuco (BR),metar:SBFZ,2026-11-29T03:00,28.0,9.67,0,
@@ -5302,7 +5302,7 @@ Dolní Branná (CZ),chmi:0-203-0-11637,2026-11-30T12:00,-1.77,2.8,0,0.0
 "Kiwengwa (Zanzibar, TZ)",metar:HTZA,2026-11-28T18:00,27.0,1.67,0,
 "Kiwengwa (Zanzibar, TZ)",synop:63870,2026-11-28T18:00,27.4,2.0,0,0.0
 "Kiwengwa (Zanzibar, TZ)",metar:HTZA,2026-11-28T21:00,26.33,0.0,0,
-"Kiwengwa (Zanzibar, TZ)",synop:63870,2026-11-28T21:00,26.5,0.0,0,0.0
+"Kiwengwa (Zanzibar, TZ)",synop:63870,2026-11-28T21:00,,,0,0.0
 "Kiwengwa (Zanzibar, TZ)",metar:HTZA,2026-11-29T00:00,26.0,1.0,0,
 "Kiwengwa (Zanzibar, TZ)",synop:63870,2026-11-29T00:00,26.1,1.0,0,0.0
 "Kiwengwa (Zanzibar, TZ)",metar:HTZA,2026-11-29T03:00,27.83,2.33,0,
@@ -8916,7 +8916,7 @@ Tarifa (ES),synop:08458,2026-11-28T09:00,16.93,16.2,0,0.0
 Tarifa (ES),synop:08458,2026-11-28T12:00,18.0,16.85,0,0.0
 Tarifa (ES),synop:08458,2026-11-28T15:00,16.5,12.96,0,0.0
 Tarifa (ES),synop:08458,2026-11-28T18:00,15.1,9.72,0,0.0
-Tarifa (ES),synop:08458,2026-11-28T21:00,14.97,7.78,0,0.0
+Tarifa (ES),synop:08458,2026-11-28T21:00,,,0,0.0
 Tarifa (ES),synop:08458,2026-11-29T00:00,15.33,8.42,0,0.0
 Tarifa (ES),synop:08458,2026-11-29T03:00,14.73,5.83,0,0.0
 Tarifa (ES),synop:08458,2026-11-29T06:00,13.97,5.18,0,0.0
