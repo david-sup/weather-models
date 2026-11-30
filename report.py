@@ -252,7 +252,29 @@ def upcoming_table(rows):
     return "".join(html)
 
 
-def render(spots, upcoming, stats, observations, forecasts):
+def correction_table(spots, stats, stats_raw):
+    """Wind MAE (~24 h ahead) before and after the bias correction, per spot and model."""
+    head = "".join(f"<th>{m}</th>" for m in MODEL_ORDER)
+    rows = []
+    for name in [s["name"] for s in spots] + ["All spots"]:
+        cells = []
+        for m in MODEL_ORDER:
+            raw, cor = stats_raw.get((name, 1, m)), stats.get((name, 1, m))
+            if not raw or not cor or raw["wind_mae"] is None:
+                cells.append("<td>–</td>")
+                continue
+            cells.append(f"<td><span class='muted'>{raw['wind_mae']:.1f} &rarr;</span> <b>{cor['wind_mae']:.1f}</b></td>")
+        label = f"<b>{escape(name)}</b>" if name == "All spots" else escape(name.split(" (")[0])
+        rows.append(f"<tr><td>{label}</td>{''.join(cells)}</tr>")
+    return ("<h2>Wind bias correction</h2><p class='muted small'>Wind error (MAE, kn, forecast made ~24 h ahead) "
+            "before &rarr; after correction. For each spot and model, the wind forecast is corrected with a straight "
+            "line (measured = a + b &times; forecast) fitted on the previous 60 days of that spot's data. Each past "
+            "forecast was corrected only with data available at the time it was made, so these numbers are what "
+            "the correction really achieves. All other numbers on this page use the corrected wind.</p>"
+            f"<div class='wrap'><table><tr><th>Spot</th>{head}</tr>{''.join(rows)}</table></div>")
+
+
+def render(spots, upcoming, stats, observations, forecasts, stats_raw):
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     times = sorted(o["time"] for o in observations)
     period = f"{times[0][:10]} to {times[-1][:10]}" if times else "no data yet"
@@ -266,6 +288,7 @@ def render(spots, upcoming, stats, observations, forecasts):
         f"<p class='muted'>GFS, ECMWF IFS and ICON in 3-hour blocks, plus their average, compared with measured "
         f"data from the station chosen for each spot. Updated {now}. Verified period: {period}.</p>",
         "<h2>Which forecast is the most reliable?</h2>", verdict(stats, spots),
+        correction_table(spots, stats, stats_raw),
         "<h3>Accuracy by lead time, all spots</h3><div class='grid'>",
         chart_card("lead_temp_mae", "Temperature error", "Mean absolute error, °C. Lower is better."),
         chart_card("lead_wind_mae", "Wind error", "Mean absolute error, knots. Lower is better."),
@@ -302,6 +325,7 @@ def render(spots, upcoming, stats, observations, forecasts):
         "ECMWF IFS HRES, DWD ICON global. Average = plain mean of the three.</li>"
         "<li>3-hour blocks start at 00, 03, ... 21 UTC. Temperature and wind are block means, precipitation is the block sum. "
         "Wind is 10 m wind in knots.</li>"
+        "<li>Wind is bias-corrected per spot and model (see 'Wind bias correction'); temperature and rain are not.</li>"
         "<li>'~24/48/72 h ahead' = value from the model run made 1/2/3 days before the valid time.</li>"
         "<li>Measured data per spot (shown next to each spot name): CHMI 10-minute station data (Czech spots), "
         "SYNOP reports via Ogimet (official WMO stations; Tarifa = the AEMET station in Tarifa), AEMET hourly data "

@@ -27,6 +27,8 @@ LEADS = [1, 2, 3]  # forecast made ~24h / 48h / 72h before the valid time
 VARS = ["temp", "precip", "wind"]
 OM_VARS = {"temp": "temperature_2m", "precip": "precipitation", "wind": "wind_speed_10m"}
 RAIN_THRESHOLD_MM = 0.2  # forecast block counts as "rain" at or above this 3h sum
+WIND_WINDOW_DAYS = 60  # wind correction is fitted on the previous 60 days ...
+WIND_MIN_BLOCKS = 100  # ... and only used when at least this many forecast/measurement pairs exist
 MIN_DAYS_BLOCKS = 6  # a source with "min_days" needs >= min_days * this many blocks before it is used
 
 FC_FIELDS = ["spot", "time", "lead", "model", "temp", "precip", "wind"]
@@ -210,6 +212,60 @@ def score(forecasts, observations):
             for k, a in acc.items()}
 
 
+def wind_correction(forecasts, observations, today):
+    """Per spot and model, fits measured = a + b * forecast (least squares) on the previous WIND_WINDOW_DAYS.
+    Each past forecast is corrected only with data that existed when it was issued (valid date - lead days),
+    so the scores of corrected forecasts are honest. Returns (corrected forecasts, current {(spot, model): (a, b)})."""
+    obs = {(o["spot"], o["time"]): o["wind"] for o in observations if o["wind"] is not None}
+    daily = defaultdict(lambda: defaultdict(lambda: [0.0] * 5))  # (spot, model) -> valid date -> n, Sx, Sy, Sxx, Sxy
+    for f in forecasts:
+        y = obs.get((f["spot"], f["time"]))
+        if y is None:
+            continue
+        x = float(f["wind"])
+        acc = daily[(f["spot"], f["model"])][date.fromisoformat(f["time"][:10])]
+        for i, v in enumerate((1, x, y, x * x, x * y)):
+            acc[i] += v
+    cache = {}
+
+    def coef(key, issue):
+        if (key, issue) not in cache:
+            n, sx, sy, sxx, sxy = (sum(v[i] for d, v in daily[key].items()
+                                       if issue - timedelta(days=WIND_WINDOW_DAYS) <= d < issue) for i in range(5))
+            fit = None
+            if n >= WIND_MIN_BLOCKS:
+                mx, my = sx / n, sy / n
+                var = sxx / n - mx * mx
+                b = (sxy / n - mx * my) / var if var > 1e-6 else 1.0
+                fit = (my - b * mx, b)
+            cache[(key, issue)] = fit
+        return cache[(key, issue)]
+
+    corrected = []
+    for f in forecasts:
+        issue = date.fromisoformat(f["time"][:10]) - timedelta(days=int(f["lead"]))
+        fit = coef((f["spot"], f["model"]), issue)
+        if fit:
+            f = dict(f, wind=str(round(max(fit[0] + fit[1] * float(f["wind"]), 0.0), 2)))
+        corrected.append(f)
+    current = {key: coef(key, today + timedelta(days=1)) for key in daily}
+    return corrected, {k: v for k, v in current.items() if v}
+
+
+def correct_upcoming(upcoming, coefs):
+    out = {}
+    for spot, up in upcoming.items():
+        rows = []
+        for r in up["rows"]:
+            models = {}
+            for m, v in r["models"].items():
+                fit = coefs.get((spot, m))
+                models[m] = dict(v, wind=round(max(fit[0] + fit[1] * v["wind"], 0.0), 2)) if fit else v
+            rows.append(dict(r, models=models))
+        out[spot] = dict(up, rows=rows)
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=5, help="how many past days to (re)fetch")
@@ -244,7 +300,12 @@ def main():
     for spot in spots:
         spot["active_labels"] = [src["label"] for src in active_sources(spot, raw_obs)]
     observations = merge_observations(spots, raw_obs)
+    stats_raw = score(forecasts, observations)
+    forecasts, coefs = wind_correction(forecasts, observations, today)
     stats = score(forecasts, observations)
+    upcoming = correct_upcoming(upcoming, coefs)
+    with open(os.path.join(DATA, "wind_correction.json"), "w") as f:
+        json.dump({f"{s} | {m}": {"a": round(a, 3), "b": round(b, 3)} for (s, m), (a, b) in sorted(coefs.items())}, f, indent=1)
 
     import report
     import site_page
@@ -252,7 +313,7 @@ def main():
     with open(os.path.join(DOCS, "index.html"), "w") as f:
         f.write(site_page.render(spots, upcoming, stats))
     with open(os.path.join(DOCS, "accuracy.html"), "w") as f:
-        f.write(report.render(spots, upcoming, stats, observations, forecasts))
+        f.write(report.render(spots, upcoming, stats, observations, forecasts, stats_raw))
     print(f"Done: {len(forecasts)} forecast rows, {len(observations)} observed blocks -> docs/")
 
 if __name__ == "__main__":
