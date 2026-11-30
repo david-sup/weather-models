@@ -65,7 +65,7 @@ def best_per_param(stats, spot):
         vals = defaultdict(list)
         for lead in LEADS:
             s = {m: stats.get((spot, lead, m)) for m in CANDIDATES}
-            if all(s.values()):
+            if all(s.values()) and all(v[key] is not None for v in s.values()):
                 for m, v in s.items():
                     vals[m].append(v[key])
         if not vals:
@@ -99,7 +99,8 @@ def spot_card(i, spot, up, stats):
     html = [f"<section class='spot' id='s{i}'><h2>{escape(spot['name'])}</h2>",
             f"<p class='model small'>{src}</p>",
             "<p class='muted small' style='margin:0'>Each value comes from the model that has been most accurate here "
-            f"for that parameter. In brackets: its typical error ~24 h ahead. Times: local ({tz}).</p>"]
+            f"for that parameter. In brackets: its typical error ~24 h ahead. Times: local ({tz}).</p>",
+            f"<p class='muted small' style='margin:2px 0 0'>Checked against: {escape(' + '.join(spot.get('active_labels', [])))}</p>"]
     days = defaultdict(dict)
     for r in up.get("rows", []):
         ms = r["models"]

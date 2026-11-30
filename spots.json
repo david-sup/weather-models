@@ -1,10 +1,22 @@
 [
-  {"name": "Cabarete (DO)", "lat": 19.7498, "lon": -70.4083, "icao": "MDPP"},
-  {"name": "Dolní Branná (CZ)", "lat": 50.5932, "lon": 15.5938, "icao": "LKPD"},
-  {"name": "Lety u Dobříše (CZ)", "lat": 49.921, "lon": 14.2552, "icao": "LKPR"},
-  {"name": "Cumbuco (BR)", "lat": -3.63, "lon": -38.72, "icao": "SBFZ"},
-  {"name": "Tarifa (ES)", "lat": 36.0139, "lon": -5.607, "icao": "LEAG"},
-  {"name": "Caños de Meca (ES)", "lat": 36.1858, "lon": -6.0076, "icao": "LERT"},
-  {"name": "Le Morne (MU)", "lat": -20.4449, "lon": 57.3262, "icao": "FIMP"},
-  {"name": "Kiwengwa (Zanzibar, TZ)", "lat": -5.9896, "lon": 39.3768, "icao": "HTZA"}
+  {"name": "Cabarete (DO)", "lat": 19.7498, "lon": -70.4083, "obs": [
+    {"type": "metar", "id": "MDPP", "label": "Puerto Plata airport METAR (15 km)"},
+    {"type": "synop", "id": "78458", "label": "Puerto Plata SYNOP (15 km, fills night hours)"}]},
+  {"name": "Dolní Branná (CZ)", "lat": 50.5932, "lon": 15.5938, "obs": [
+    {"type": "chmi", "id": "0-203-0-11637", "label": "CHMI Vrchlabí (5 km)"}]},
+  {"name": "Lety u Dobříše (CZ)", "lat": 49.921, "lon": 14.2552, "obs": [
+    {"type": "chmi", "id": "0-203-0-11521", "label": "CHMI Dobřichovice (2 km)"}]},
+  {"name": "Cumbuco (BR)", "lat": -3.63, "lon": -38.72, "obs": [
+    {"type": "metar", "id": "SBFZ", "label": "Fortaleza airport METAR (26 km)"},
+    {"type": "synop", "id": "82398", "label": "Fortaleza SYNOP (26 km)"}]},
+  {"name": "Tarifa (ES)", "lat": 36.0139, "lon": -5.607, "obs": [
+    {"type": "synop", "id": "08458", "label": "AEMET Tarifa station, SYNOP 08458 (0.9 km)"}]},
+  {"name": "Caños de Meca (ES)", "lat": 36.1858, "lon": -6.0076, "obs": [
+    {"type": "aemet", "id": "5996B", "min_days": 30, "label": "AEMET Barbate (9 km)"},
+    {"type": "metar", "id": "LERT", "label": "Rota airport METAR (59 km)"}]},
+  {"name": "Le Morne (MU)", "lat": -20.4449, "lon": 57.3262, "obs": [
+    {"type": "synop", "id": "61990", "label": "Plaisance SYNOP (36 km)"}]},
+  {"name": "Kiwengwa (Zanzibar, TZ)", "lat": -5.9896, "lon": 39.3768, "obs": [
+    {"type": "metar", "id": "HTZA", "label": "Zanzibar airport METAR (31 km)"},
+    {"type": "synop", "id": "63870", "label": "Zanzibar SYNOP (31 km)"}]}
 ]

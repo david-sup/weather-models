@@ -15,6 +15,7 @@ METRICS = [  # key, label, unit, better ("min", "max" or None = no highlight)
     ("wind_mae", "Wind MAE", "kn", "min"),
     ("wind_bias", "Wind bias", "kn", None),
     ("rain_acc", "Rain yes/no hit", "%", "max"),
+    ("precip_mae", "Rain amount MAE", "mm", "min"),
 ]
 VERDICT_VARS = [("temp_mae", "Temperature", "°C", "min"), ("wind_mae", "Wind", "kn", "min"),
                 ("rain_acc", "Rain yes/no", "%", "max")]
@@ -113,7 +114,7 @@ document.querySelectorAll('details[data-i]').forEach(d =>
 
 
 def fmt(v, digits=1):
-    return f"{v:.{digits}f}"
+    return "–" if v is None else f"{v:.{digits}f}"
 
 
 def accuracy_tables(stats, spot):
@@ -123,19 +124,20 @@ def accuracy_tables(stats, spot):
         rows = {m: s for m, s in rows.items() if s}
         if not rows:
             continue
+        metrics = [m for m in METRICS if any(s[m[0]] is not None for s in rows.values())]
         best = {}
-        for key, _, _, better in METRICS:
-            if better:
-                pick = min if better == "min" else max
-                best[key] = pick(round(s[key], 1) for s in rows.values())
+        for key, _, _, better in metrics:
+            vals = [round(s[key], 1) for s in rows.values() if s[key] is not None]
+            if better and vals:
+                best[key] = (min if better == "min" else max)(vals)
         n = max(s["n"] for s in rows.values())
         html.append(f"<h3>Forecast made ~{24 * lead} h ahead <span class='muted small'>({n} three-hour blocks)</span></h3>")
         html.append("<div class='wrap'><table><tr><th>Model</th>" +
-                    "".join(f"<th>{l} ({u})</th>" for _, l, u, _ in METRICS) + "</tr>")
+                    "".join(f"<th>{l} ({u})</th>" for _, l, u, _ in metrics) + "</tr>")
         for m, s in rows.items():
             cells = "".join(
-                f"<td class='{'best' if k in best and round(s[k], 1) == best[k] else ''}'>{fmt(s[k])}</td>"
-                for k, _, _, _ in METRICS)
+                f"<td class='{'best' if k in best and s[k] is not None and round(s[k], 1) == best[k] else ''}'>{fmt(s[k])}</td>"
+                for k, _, _, _ in metrics)
             html.append(f"<tr><td>{escape(m)}</td>{cells}</tr>")
         html.append("</table></div>")
     return "".join(html) or "<p class='muted'>No verified data yet.</p>"
@@ -143,7 +145,7 @@ def accuracy_tables(stats, spot):
 
 def best_fit_pills(stats, spot):
     s1 = {m: stats.get((spot, 1, m)) for m in MODEL_ORDER}
-    s1 = {m: s for m, s in s1.items() if s}
+    s1 = {m: s for m, s in s1.items() if s and None not in (s["temp_mae"], s["wind_mae"], s["rain_acc"])}
     if not s1:
         return ""
     t = min(s1, key=lambda m: s1[m]["temp_mae"])
@@ -158,7 +160,7 @@ def verdict(stats, spots):
     out = ["<div class='card verdict'>"]
     for key, label, unit, better in VERDICT_VARS:
         s = {m: stats.get(("All spots", 1, m)) for m in MODEL_ORDER}
-        if not all(s.values()):
+        if not all(s.values()) or any(s[m][key] is None for m in MODEL_ORDER):
             continue
         val = {m: s[m][key] for m in MODEL_ORDER}
         pick = min if better == "min" else max
@@ -178,7 +180,7 @@ def verdict(stats, spots):
         wins = defaultdict(int)
         for sp in spots:
             per = {m: stats.get((sp["name"], 1, m)) for m in MODEL_ORDER}
-            if all(per.values()):
+            if all(per.values()) and all(per[m][key] is not None for m in MODEL_ORDER):
                 wins[pick(MODEL_ORDER, key=lambda m: per[m][key])] += 1
         wins_txt = ", ".join(f"{m} {wins[m]}" for m in MODEL_ORDER if wins[m])
         out.append(f"<p><b>{label}:</b> most accurate single model is <b>{best}</b>; {avg_txt} {gap}. "
@@ -204,7 +206,7 @@ def payload(spots, upcoming, stats, observations, forecasts):
     past = {}
     for s in spots:
         times = sorted(obs[s["name"]])
-        num = lambda r, v: round(float(r[v]), 1) if r else None
+        num = lambda r, v: round(float(r[v]), 1) if r and r[v] not in (None, "") else None
         past[s["name"]] = {
             "labels": [datetime.strptime(t, "%Y-%m-%dT%H:%M").strftime("%d.%m %H:%M") for t in times],
             "obs": {v: [num(obs[s["name"]][t], v) for t in times] for v in ("temp", "wind")},
@@ -261,8 +263,8 @@ def render(spots, upcoming, stats, observations, forecasts):
         f"<title>Forecast Model Check</title><style>{CSS}</style>"
         "<script src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js'></script></head><body><main>",
         "<p class='small'><a href='index.html'>&larr; Spot forecasts</a></p><h1>Forecast Model Check</h1>",
-        f"<p class='muted'>GFS, ECMWF IFS and ICON in 3-hour blocks, plus their average, compared with airport METAR "
-        f"measurements. Updated {now}. Verified period: {period}.</p>",
+        f"<p class='muted'>GFS, ECMWF IFS and ICON in 3-hour blocks, plus their average, compared with measured "
+        f"data from the station chosen for each spot. Updated {now}. Verified period: {period}.</p>",
         "<h2>Which forecast is the most reliable?</h2>", verdict(stats, spots),
         "<h3>Accuracy by lead time, all spots</h3><div class='grid'>",
         chart_card("lead_temp_mae", "Temperature error", "Mean absolute error, °C. Lower is better."),
@@ -279,7 +281,7 @@ def render(spots, upcoming, stats, observations, forecasts):
         "plus the upcoming forecast.</p>"]
     for i, s in enumerate(spots):
         parts.append(f"<details data-i='{i}'><summary>{escape(s['name'])} <span class='muted small'>"
-                     f"({s['lat']}, {s['lon']}, verified against {escape(s['icao'])})</span></summary>")
+                     f"({s['lat']}, {s['lon']}, measured: {escape(' + '.join(s.get('active_labels', [])))})</span></summary>")
         parts.append(best_fit_pills(stats, s["name"]))
         parts.append(f"<h3>Last {SERIES_DAYS} days: forecast made ~24 h ahead vs measured</h3><div class='grid'>")
         parts.append(chart_card(f"past_temp_{i}", "Temperature", "°C, 3 h block mean"))
@@ -301,12 +303,13 @@ def render(spots, upcoming, stats, observations, forecasts):
         "<li>3-hour blocks start at 00, 03, ... 21 UTC. Temperature and wind are block means, precipitation is the block sum. "
         "Wind is 10 m wind in knots.</li>"
         "<li>'~24/48/72 h ahead' = value from the model run made 1/2/3 days before the valid time.</li>"
-        "<li>Reality: METAR reports of the nearest airport via the Iowa Environmental Mesonet archive (block means of all "
-        "routine and special reports). METAR temperature is reported in whole °C. The airport can be tens of km from the "
-        "spot, so local effects at the spot (sea breeze, terrain) are not fully captured.</li>"
-        f"<li>Rain: METAR has no amounts outside the US, so rain is scored yes/no. Forecast = rain if the block sum is "
-        f"&ge; {RAIN_THRESHOLD_MM} mm; observed = rain if any report in the block has a precipitation code (RA, DZ, SN, ...), "
-        "excluding 'in the vicinity'.</li>"
+        "<li>Measured data per spot (shown next to each spot name): CHMI 10-minute station data (Czech spots), "
+        "SYNOP reports via Ogimet (official WMO stations; Tarifa = the AEMET station in Tarifa), AEMET hourly data "
+        "(Barbate, used once 30 days are collected; until then Rota airport), and airport METAR via the Iowa Environmental "
+        "Mesonet. When a spot has two sources, each value is taken from the first source that has it.</li>"
+        f"<li>Rain yes/no: forecast = rain if the block sum is &ge; {RAIN_THRESHOLD_MM} mm. Observed = measured amount "
+        "&ge; 0.1 mm (or trace) where amounts exist; otherwise a precipitation code in the reports. "
+        "Rain amount MAE is only computed where the station measures 3-hour amounts.</li>"
         "<li>MAE = mean absolute error (lower is better). Bias = mean of forecast minus observed (positive = forecast too high). "
         "Green = best in column.</li></ul>")
     parts.append(f"</main><script type='application/json' id='payload'>{data}</script><script>{JS}</script></body></html>")

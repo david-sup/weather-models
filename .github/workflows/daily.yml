@@ -1,8 +1,8 @@
-name: Daily update
+name: Update
 
 on:
   schedule:
-    - cron: "30 6 * * *"   # every day 06:30 UTC
+    - cron: "30 0,6,12,18 * * *"   # every 6 hours (AEMET Barbate data only covers the last 24 h)
   workflow_dispatch:
     inputs:
       days:

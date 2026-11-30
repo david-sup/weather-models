@@ -1,4 +1,5 @@
-"""Multi-model 3-hour forecast (GFS, ECMWF, ICON + their average) verified against airport METAR.
+"""Multi-model 3-hour forecast (GFS, ECMWF, ICON + their average) verified against measured data
+(per-spot station sources, see spots.json and obs_sources.py).
 
 Usage:
     python3 weather.py            # daily update: last 5 days of history + upcoming forecast + dashboard
@@ -11,6 +12,8 @@ import os
 import time
 import urllib.parse
 import urllib.request
+
+import obs_sources
 from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 
@@ -24,11 +27,10 @@ LEADS = [1, 2, 3]  # forecast made ~24h / 48h / 72h before the valid time
 VARS = ["temp", "precip", "wind"]
 OM_VARS = {"temp": "temperature_2m", "precip": "precipitation", "wind": "wind_speed_10m"}
 RAIN_THRESHOLD_MM = 0.2  # forecast block counts as "rain" at or above this 3h sum
-PRECIP_CODES = {"DZ", "RA", "SN", "SG", "PL", "GR", "GS", "UP"}
-WX_DESCRIPTORS = ("MI", "PR", "BC", "DR", "BL", "SH", "TS", "FZ")
+MIN_DAYS_BLOCKS = 6  # a source with "min_days" needs >= min_days * this many blocks before it is used
 
 FC_FIELDS = ["spot", "time", "lead", "model", "temp", "precip", "wind"]
-OBS_FIELDS = ["spot", "time", "temp", "wind", "rain", "reports"]
+OBS_FIELDS = ["spot", "source", "time", "temp", "wind", "rain", "precip"]
 
 
 def get(url, params, as_json=True):
@@ -101,50 +103,6 @@ def fetch_past_forecasts(spot, start, end):
     return out
 
 
-def is_precip(wxcodes):
-    for tok in (wxcodes or "").split():
-        tok = tok.lstrip("+-")
-        if tok.startswith("VC"):
-            continue
-        while tok[:2] in WX_DESCRIPTORS:
-            tok = tok[2:]
-        if any(tok[i:i + 2] in PRECIP_CODES for i in range(0, len(tok), 2)):
-            return True
-    return False
-
-
-def fetch_observations(spot, start, end):
-    end = end + timedelta(days=1)
-    for attempt in range(4):  # IEM answers with a bare header when it throttles
-        text = get("https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py", {
-            "station": spot["icao"], "data": ["tmpf", "sknt", "wxcodes"],
-            "year1": start.year, "month1": start.month, "day1": start.day,
-            "year2": end.year, "month2": end.month, "day2": end.day,
-            "tz": "Etc/UTC", "format": "onlycomma", "latlon": "no", "missing": "M",
-            "report_type": ["3", "4"],
-        }, as_json=False)
-        if len(text.splitlines()) > 1:
-            break
-        time.sleep(15 * (attempt + 1))
-    groups = defaultdict(list)
-    for r in csv.DictReader(text.splitlines()):
-        dt = datetime.strptime(r["valid"], "%Y-%m-%d %H:%M")
-        groups[block_start(dt)].append(r)
-    out = []
-    now = datetime.utcnow()
-    for b, reports in groups.items():
-        if b + timedelta(hours=3) > now:
-            continue  # block not finished yet
-        temps = [(float(r["tmpf"]) - 32) / 1.8 for r in reports if r["tmpf"] != "M"]
-        winds = [float(r["sknt"]) for r in reports if r["sknt"] != "M"]
-        if len(temps) < 2 or len(winds) < 2:
-            continue
-        out.append({"spot": spot["name"], "time": b.strftime("%Y-%m-%dT%H:%M"),
-                    "temp": round(sum(temps) / len(temps), 2), "wind": round(sum(winds) / len(winds), 2),
-                    "rain": int(any(is_precip(r["wxcodes"]) for r in reports)), "reports": len(reports)})
-    return out
-
-
 def fetch_upcoming(spot):
     """Upcoming forecast in 3h blocks aligned to the spot's LOCAL time (display only, not scored)."""
     d = get("https://api.open-meteo.com/v1/forecast", {
@@ -188,26 +146,68 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
+def source_key(src):
+    return f"{src['type']}:{src['id']}"
+
+
+def active_sources(spot, observations):
+    """The spot's sources in priority order; a source with min_days is skipped until it has enough history."""
+    counts = defaultdict(int)
+    for o in observations:
+        if o["spot"] == spot["name"]:
+            counts[o["source"]] += 1
+    return [src for src in spot["obs"]
+            if counts[source_key(src)] >= src.get("min_days", 0) * MIN_DAYS_BLOCKS]
+
+
+def merge_observations(spots, observations):
+    """One observed block per spot and time: each variable comes from the first active source that has it."""
+    by_key = defaultdict(dict)
+    for o in observations:
+        by_key[(o["spot"], o["time"])][o["source"]] = o
+    merged = []
+    for spot in spots:
+        order = [source_key(s) for s in active_sources(spot, observations)]
+        for (name, t), per_src in by_key.items():
+            if name != spot["name"]:
+                continue
+            row = {"spot": name, "time": t}
+            for var in ("temp", "wind", "rain", "precip"):
+                row[var] = next((float(per_src[k][var]) for k in order
+                                 if k in per_src and per_src[k][var] not in ("", None)), None)
+            if any(row[v] is not None for v in ("temp", "wind", "rain")):
+                merged.append(row)
+    return merged
+
+
 def score(forecasts, observations):
-    """Returns {(spot|'All spots', lead, model): stats} comparing each forecast block to the observed block."""
+    """Returns {(spot|'All spots', lead, model): stats}, comparing each forecast block with the merged observed block.
+    Every variable is counted separately, because sources do not always have all of them."""
     obs = {(o["spot"], o["time"]): o for o in observations}
     acc = defaultdict(lambda: defaultdict(float))
     for f in forecasts:
         o = obs.get((f["spot"], f["time"]))
         if not o:
             continue
-        dt = float(f["temp"]) - float(o["temp"])
-        dw = float(f["wind"]) - float(o["wind"])
-        rain_ok = (float(f["precip"]) >= RAIN_THRESHOLD_MM) == (o["rain"] == "1")
+        fp = float(f["precip"])
         for spot in (f["spot"], "All spots"):
             a = acc[(spot, int(f["lead"]), f["model"])]
-            a["n"] += 1
-            a["t_abs"] += abs(dt); a["t_bias"] += dt
-            a["w_abs"] += abs(dw); a["w_bias"] += dw
-            a["r_ok"] += rain_ok
-    return {k: {"n": int(a["n"]), "temp_mae": a["t_abs"] / a["n"], "temp_bias": a["t_bias"] / a["n"],
-                "wind_mae": a["w_abs"] / a["n"], "wind_bias": a["w_bias"] / a["n"],
-                "rain_acc": 100 * a["r_ok"] / a["n"]} for k, a in acc.items()}
+            if o["temp"] is not None:
+                d = float(f["temp"]) - o["temp"]
+                a["n_t"] += 1; a["t_abs"] += abs(d); a["t_bias"] += d
+            if o["wind"] is not None:
+                d = float(f["wind"]) - o["wind"]
+                a["n_w"] += 1; a["w_abs"] += abs(d); a["w_bias"] += d
+            if o["rain"] is not None:
+                a["n_r"] += 1; a["r_ok"] += (fp >= RAIN_THRESHOLD_MM) == (o["rain"] == 1)
+            if o["precip"] is not None:
+                a["n_p"] += 1; a["p_abs"] += abs(fp - o["precip"])
+    div = lambda x, n: x / n if n else None
+    return {k: {"n": int(max(a["n_t"], a["n_w"], a["n_r"])), "n_precip": int(a["n_p"]),
+                "temp_mae": div(a["t_abs"], a["n_t"]), "temp_bias": div(a["t_bias"], a["n_t"]),
+                "wind_mae": div(a["w_abs"], a["n_w"]), "wind_bias": div(a["w_bias"], a["n_w"]),
+                "rain_acc": div(100 * a["r_ok"], a["n_r"]), "precip_mae": div(a["p_abs"], a["n_p"])}
+            for k, a in acc.items()}
 
 
 def main():
@@ -222,19 +222,28 @@ def main():
 
     fc_rows, obs_rows, upcoming = [], [], {}
     for spot in spots:
-        print(f"{spot['name']}: past forecasts, observations ({spot['icao']}), upcoming forecast")
+        print(f"{spot['name']}: past forecasts, upcoming forecast, observations")
         fc_rows += fetch_past_forecasts(spot, start, today)
-        obs_rows += fetch_observations(spot, start, today)
+        for src in spot["obs"]:
+            try:
+                rows = obs_sources.FETCHERS[src["type"]](src["id"], start, today)
+                obs_rows += [{"spot": spot["name"], "source": source_key(src), **r} for r in rows]
+                print(f"  {source_key(src)}: {len(rows)} blocks")
+            except Exception as e:  # one failing source must not stop the whole update
+                print(f"  WARNING {source_key(src)} failed: {e}")
         upcoming[spot["name"]] = fetch_upcoming(spot)
         time.sleep(3)
 
     upsert(os.path.join(DATA, "forecasts.csv"), FC_FIELDS, ["spot", "time", "lead", "model"], fc_rows)
-    upsert(os.path.join(DATA, "observations.csv"), OBS_FIELDS, ["spot", "time"], obs_rows)
+    upsert(os.path.join(DATA, "observations.csv"), OBS_FIELDS, ["spot", "time", "source"], obs_rows)
     with open(os.path.join(DATA, "upcoming.json"), "w") as f:
         json.dump(upcoming, f, indent=1)
 
     forecasts = read_csv(os.path.join(DATA, "forecasts.csv"))
-    observations = read_csv(os.path.join(DATA, "observations.csv"))
+    raw_obs = read_csv(os.path.join(DATA, "observations.csv"))
+    for spot in spots:
+        spot["active_labels"] = [src["label"] for src in active_sources(spot, raw_obs)]
+    observations = merge_observations(spots, raw_obs)
     stats = score(forecasts, observations)
 
     import report
