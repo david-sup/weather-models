@@ -6,6 +6,10 @@
     {"type": "chmi", "id": "0-203-0-11637", "label": "CHMI Vrchlabí (5 km)"}]},
   {"name": "Lety u Dobříše (CZ)", "lat": 49.921, "lon": 14.2552, "obs": [
     {"type": "chmi", "id": "0-203-0-11521", "label": "CHMI Dobřichovice (2 km)"}]},
+  {"name": "Medvědín, Špindlerův Mlýn (CZ)", "lat": 50.7417, "lon": 15.5819, "obs": [
+    {"type": "chmi", "id": "0-203-0-11640", "label": "CHMI Labská bouda (4 km, 1320 m)"}]},
+  {"name": "Praha, Ostrovní (CZ)", "lat": 50.0805, "lon": 14.4161, "obs": [
+    {"type": "chmi", "id": "0-20000-0-11519", "label": "CHMI Praha-Karlov (1.5 km)"}]},
   {"name": "Cumbuco (BR)", "lat": -3.63, "lon": -38.72, "obs": [
     {"type": "metar", "id": "SBFZ", "label": "Fortaleza airport METAR (26 km)"},
     {"type": "synop", "id": "82398", "label": "Fortaleza SYNOP (26 km)"}]},
