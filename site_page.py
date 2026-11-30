@@ -42,30 +42,45 @@ nav a{text-decoration:none;border:1px solid var(--line);border-radius:999px;padd
 .w4,.w5{color:#fff}.w4 .t,.w4 .k,.w4 .r,.w5 .t,.w5 .k,.w5 .r{color:#e8f0fb}
 @media (prefers-color-scheme:dark){.w1,.w2,.w3{color:#f5f5f4}.w5{color:#0b0b0b}.w5 .t,.w5 .k,.w5 .r{color:#1c1917}}
 .cell{border-color:transparent}.cell:not([class*=" w"]){border-color:var(--line)}
+table.ov{border-collapse:collapse;width:100%;background:var(--card);font-size:13.5px}
+table.ov th,table.ov td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}
+table.ov th{font-size:12px;color:var(--muted);font-weight:600}
+.wrap{overflow-x:auto}
 footer{margin-top:28px;font-size:12.5px;color:var(--muted)}
 """
 
 
-def pick_best(stats, spot):
-    """Equal-weight combined score. For each variable and lead, a model's error is divided by the best
-    error at this spot (1.0 = best). Rain uses the miss rate (100 - hit %). Lowest mean ratio wins."""
-    ratios = defaultdict(list)
-    for lead in LEADS:
-        s = {m: stats.get((spot, lead, m)) for m in CANDIDATES}
-        s = {m: v for m, v in s.items() if v}
-        if len(s) < len(CANDIDATES):
+PARAMS = [  # forecast var, metric, better, label
+    ("wind", "wind_mae", "min", "Wind"),
+    ("temp", "temp_mae", "min", "Temperature"),
+    ("precip", "rain_acc", "max", "Rain"),
+]
+
+
+def best_per_param(stats, spot):
+    """For each parameter separately: the candidate with the best metric averaged over the ~24/48/72 h leads.
+    Returns {var: (model, metric at ~24 h ahead)}; falls back to the Average when there is no verified data."""
+    out = {}
+    for var, key, better, _ in PARAMS:
+        vals = defaultdict(list)
+        for lead in LEADS:
+            s = {m: stats.get((spot, lead, m)) for m in CANDIDATES}
+            if all(s.values()):
+                for m, v in s.items():
+                    vals[m].append(v[key])
+        if not vals:
+            out[var] = (AVG, None)
             continue
-        for key in ("temp_mae", "wind_mae"):
-            best = max(min(v[key] for v in s.values()), 0.01)
-            for m, v in s.items():
-                ratios[m].append(v[key] / best)
-        best_miss = max(min(100 - v["rain_acc"] for v in s.values()), 0.5)
-        for m, v in s.items():
-            ratios[m].append(max(100 - v["rain_acc"], 0.5) / best_miss)
-    if not ratios:
-        return AVG, {}
-    score = {m: sum(r) / len(r) for m, r in ratios.items()}
-    return min(score, key=score.get), score
+        mean = {m: sum(v) / len(v) for m, v in vals.items()}
+        best = (min if better == "min" else max)(mean, key=mean.get)
+        out[var] = (best, stats[(spot, 1, best)][key])
+    return out
+
+
+def describe(var, value):
+    if value is None:
+        return "no verified data yet"
+    return {"wind": f"±{value:.1f} kn", "temp": f"±{value:.1f} °C", "precip": f"{value:.0f}% right"}[var]
 
 
 def wind_class(kn):
@@ -76,24 +91,21 @@ def wind_class(kn):
 
 
 def spot_card(i, spot, up, stats):
-    best, score = pick_best(stats, spot["name"])
-    s1 = stats.get((spot["name"], 1, best))
-    ranking = " · ".join(f"{m} {score[m]:.2f}" for m in sorted(score, key=score.get)) if score else ""
-    conf = (f"Typical error here, ~24 h ahead: wind ±{s1['wind_mae']:.1f} kn · temp ±{s1['temp_mae']:.1f} °C · "
-            f"rain yes/no right {s1['rain_acc']:.0f}% of the time" if s1 else "Not enough verified data yet.")
+    best = best_per_param(stats, spot["name"])
     off = up.get("utc_offset", 0) / 3600
     tz = f"UTC{off:+g}" if off else "UTC"
+    src = " · ".join(f"{label}: <b>{best[var][0]}</b> <span class='muted'>({describe(var, best[var][1])})</span>"
+                     for var, _, _, label in PARAMS)
     html = [f"<section class='spot' id='s{i}'><h2>{escape(spot['name'])}</h2>",
-            f"<p class='model'>Forecast from <b>{best}</b> <span class='muted small'>"
-            f"(most accurate here of GFS, ECMWF, ICON and their Average)</span></p>",
-            f"<p class='muted small' style='margin:0'>{conf}</p>",
-            f"<p class='muted small' style='margin:2px 0 0'>Score (1.00 = best possible): {ranking}. "
-            f"Times: local ({tz}).</p>"]
+            f"<p class='model small'>{src}</p>",
+            "<p class='muted small' style='margin:0'>Each value comes from the model that has been most accurate here "
+            f"for that parameter. In brackets: its typical error ~24 h ahead. Times: local ({tz}).</p>"]
     days = defaultdict(dict)
     for r in up.get("rows", []):
-        if best in r["models"]:
+        ms = r["models"]
+        if all(best[var][0] in ms for var in best):
             dt = datetime.strptime(r["time"], "%Y-%m-%dT%H:%M")
-            days[dt.date()][dt.hour] = r["models"][best]
+            days[dt.date()][dt.hour] = {var: ms[best[var][0]][var] for var in best}
     for day in sorted(days)[:4]:
         html.append(f"<div class='day'><h3>{day:%A %d.%m.}</h3><div class='row'>")
         for hour in range(0, 24, 3):
@@ -103,8 +115,9 @@ def spot_card(i, spot, up, stats):
                 continue
             rain = f"{v['precip']:.1f} mm" if v["precip"] >= 0.1 else ""
             html.append(
-                f"<div class='cell {wind_class(v['wind'])}' title='{hour:02d}:00–{hour + 3:02d}:00: wind {v['wind']:.1f} kn, "
-                f"{v['temp']:.1f} °C, rain {v['precip']:.1f} mm'>"
+                f"<div class='cell {wind_class(v['wind'])}' title='{hour:02d}:00–{hour + 3:02d}:00: "
+                f"wind {v['wind']:.1f} kn ({best['wind'][0]}), {v['temp']:.1f} °C ({best['temp'][0]}), "
+                f"rain {v['precip']:.1f} mm ({best['precip'][0]})'>"
                 f"<div class='t'>{hour:02d}</div><div class='w'>{v['wind']:.0f}</div><div class='k'>kn</div>"
                 f"<div class='tmp'>{v['temp']:.0f}°</div><div class='r{' on' if rain else ''}'>{rain}</div></div>")
         html.append("</div></div>")
@@ -112,6 +125,20 @@ def spot_card(i, spot, up, stats):
         html.append("<p class='muted'>No forecast available.</p>")
     html.append("</section>")
     return "".join(html)
+
+
+def overview(spots, stats):
+    head = "".join(f"<th>{label}</th>" for _, _, _, label in PARAMS)
+    rows = []
+    for i, s in enumerate(spots):
+        best = best_per_param(stats, s["name"])
+        cells = "".join(f"<td><b>{best[var][0]}</b> <span class='muted small'>{describe(var, best[var][1])}</span></td>"
+                        for var, _, _, _ in PARAMS)
+        rows.append(f"<tr><td><a href='#s{i}'>{escape(s['name'].split(' (')[0])}</a></td>{cells}</tr>")
+    return ("<h2 style='font-size:16px;margin:18px 0 6px'>Most reliable model per spot and parameter</h2>"
+            f"<div class='wrap'><table class='ov'><tr><th>Spot</th>{head}</tr>{''.join(rows)}</table></div>"
+            "<p class='muted small' style='margin:4px 0 0'>Chosen by the lowest average error (rain: highest hit rate) "
+            "over forecasts made ~24, 48 and 72 h ahead. Shown error is for ~24 h ahead.</p>")
 
 
 def render(spots, upcoming, stats):
@@ -126,11 +153,11 @@ def render(spots, upcoming, stats):
         "<meta name='viewport' content='width=device-width,initial-scale=1'>"
         f"<title>Spot Forecast</title><style>{CSS}</style></head><body><main>"
         "<h1>Spot Forecast</h1>"
-        "<p class='muted small'>Each spot shows the forecast of the weather model that has been the most accurate "
-        "there so far, checked every day against measured data. Wind is the mean 10 m wind per 3-hour block "
+        "<p class='muted small'>For each spot, wind, temperature and rain each come from the weather model that has been "
+        "the most accurate for that parameter there so far, checked every day against measured data. Wind is the mean 10 m wind per 3-hour block "
         f"(no gusts), rain is the 3-hour total. Updated {now}. "
         "<a href='accuracy.html'>How the models compare &rarr;</a></p>"
-        f"<nav>{nav}</nav>{legend}{cards}"
+        f"{overview(spots, stats)}<nav>{nav}</nav>{legend}{cards}"
         "<footer>Forecast data: Open-Meteo (GFS, ECMWF IFS, DWD ICON). Measured data used to rank the models: "
         "see the <a href='accuracy.html'>accuracy page</a>. The ranking updates daily as new data comes in.</footer>"
         "</main></body></html>")
