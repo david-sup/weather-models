@@ -279,7 +279,7 @@ def fetch_aemet_latest(idema, start=None, end=None):
             continue
         for f in json.load(tgz.extractfile(m))["features"]:
             p = f["properties"]
-            if p.get("IDEMA") == idema:
+            if p.get("IDEMA") == idema and p.get("FINT"):
                 t = datetime.strptime(p["FINT"], "%Y-%m-%dT%H:%M:%S")
                 if kind == "temp" and p.get("TA") is not None:
                     hourly[t]["temp"] = p["TA"]
