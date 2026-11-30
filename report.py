@@ -214,7 +214,7 @@ def payload(spots, upcoming, stats, observations, forecasts):
 
     up = {}
     for s in spots:
-        rows = upcoming.get(s["name"], [])
+        rows = upcoming.get(s["name"], {}).get("rows", [])
         up[s["name"]] = {
             "labels": [datetime.strptime(r["time"], "%Y-%m-%dT%H:%M").strftime("%a %d.%m %H:%M") for r in rows],
             "fc": {m: {v: [round(r["models"][m][v], 1) if m in r["models"] else None for r in rows]
@@ -234,7 +234,7 @@ def upcoming_table(rows):
     if not rows:
         return "<p class='muted'>No forecast available.</p>"
     short = {"GFS": "G", "ECMWF": "E", "ICON": "I"}
-    html = ["<div class='wrap'><table><tr><th>Time (UTC)</th><th>Temp °C</th><th>Rain mm / 3h</th>"
+    html = ["<div class='wrap'><table><tr><th>Local time</th><th>Temp °C</th><th>Rain mm / 3h</th>"
             "<th>Wind kn</th></tr>"]
     for r in rows:
         ms = r["models"]
@@ -260,7 +260,7 @@ def render(spots, upcoming, stats, observations, forecasts):
         "<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
         f"<title>Forecast Model Check</title><style>{CSS}</style>"
         "<script src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js'></script></head><body><main>",
-        "<h1>Forecast Model Check</h1>",
+        "<p class='small'><a href='index.html'>&larr; Spot forecasts</a></p><h1>Forecast Model Check</h1>",
         f"<p class='muted'>GFS, ECMWF IFS and ICON in 3-hour blocks, plus their average, compared with airport METAR "
         f"measurements. Updated {now}. Verified period: {period}.</p>",
         "<h2>Which forecast is the most reliable?</h2>", verdict(stats, spots),
@@ -284,13 +284,13 @@ def render(spots, upcoming, stats, observations, forecasts):
         parts.append(f"<h3>Last {SERIES_DAYS} days: forecast made ~24 h ahead vs measured</h3><div class='grid'>")
         parts.append(chart_card(f"past_temp_{i}", "Temperature", "°C, 3 h block mean"))
         parts.append(chart_card(f"past_wind_{i}", "Wind", "knots, 3 h block mean"))
-        parts.append("</div><h3>Upcoming forecast</h3><div class='grid'>")
+        parts.append("</div><h3>Upcoming forecast <span class='muted small'>(local time)</span></h3><div class='grid'>")
         parts.append(chart_card(f"up_temp_{i}", "Temperature", "°C"))
         parts.append(chart_card(f"up_wind_{i}", "Wind", "knots"))
         parts.append(chart_card(f"up_precip_{i}", "Precipitation", "mm per 3 h"))
         parts.append("</div><details><summary class='small'>Upcoming forecast table</summary>"
                      "<p class='muted small'>Bold = average of the three models; G/E/I = GFS / ECMWF / ICON.</p>")
-        parts.append(upcoming_table(upcoming.get(s["name"], [])))
+        parts.append(upcoming_table(upcoming.get(s["name"], {}).get("rows", [])))
         parts.append("</details><details><summary class='small'>Accuracy tables</summary>")
         parts.append(accuracy_tables(stats, s["name"]))
         parts.append("</details></details>")

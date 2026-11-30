@@ -146,10 +146,11 @@ def fetch_observations(spot, start, end):
 
 
 def fetch_upcoming(spot):
+    """Upcoming forecast in 3h blocks aligned to the spot's LOCAL time (display only, not scored)."""
     d = get("https://api.open-meteo.com/v1/forecast", {
         "latitude": spot["lat"], "longitude": spot["lon"],
         "hourly": ",".join(OM_VARS.values()), "models": ",".join(MODELS),
-        "wind_speed_unit": "kn", "timezone": "GMT", "forecast_days": 4,
+        "wind_speed_unit": "kn", "timezone": "auto", "forecast_days": 5,
     })
     h = d["hourly"]
     rows = defaultdict(dict)
@@ -159,9 +160,10 @@ def fetch_upcoming(spot):
         for b in set(blocks["temp"]) & set(blocks["precip"]) & set(blocks["wind"]):
             rows[(b, 0)][mname] = {v: blocks[v][b] for v in VARS}
     add_average(rows)
-    now = datetime.utcnow()
-    return [{"time": b.strftime("%Y-%m-%dT%H:%M"), "models": rows[(b, 0)]}
-            for (b, _) in sorted(rows) if b + timedelta(hours=3) > now]
+    now_local = datetime.utcnow() + timedelta(seconds=d["utc_offset_seconds"])
+    return {"tz": d.get("timezone_abbreviation", ""), "utc_offset": d["utc_offset_seconds"],
+            "rows": [{"time": b.strftime("%Y-%m-%dT%H:%M"), "models": rows[(b, 0)]}
+                     for (b, _) in sorted(rows) if b + timedelta(hours=3) > now_local]}
 
 
 def upsert(path, fields, key_fields, new_rows):
@@ -236,11 +238,13 @@ def main():
     stats = score(forecasts, observations)
 
     import report
+    import site_page
     os.makedirs(DOCS, exist_ok=True)
     with open(os.path.join(DOCS, "index.html"), "w") as f:
+        f.write(site_page.render(spots, upcoming, stats))
+    with open(os.path.join(DOCS, "accuracy.html"), "w") as f:
         f.write(report.render(spots, upcoming, stats, observations, forecasts))
-    print(f"Done: {len(forecasts)} forecast rows, {len(observations)} observed blocks -> docs/index.html")
-
+    print(f"Done: {len(forecasts)} forecast rows, {len(observations)} observed blocks -> docs/")
 
 if __name__ == "__main__":
     main()
