@@ -238,7 +238,7 @@ def main():
     import report
     os.makedirs(DOCS, exist_ok=True)
     with open(os.path.join(DOCS, "index.html"), "w") as f:
-        f.write(report.render(spots, upcoming, stats, observations))
+        f.write(report.render(spots, upcoming, stats, observations, forecasts))
     print(f"Done: {len(forecasts)} forecast rows, {len(observations)} observed blocks -> docs/index.html")
 
 
