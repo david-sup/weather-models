@@ -13,7 +13,7 @@
      },
      "ECMWF": {
       "temp": 29.33,
-      "precip": 0.2,
+      "precip": 0.5,
       "wind": 9.03
      },
      "ICON": {
@@ -23,7 +23,7 @@
      },
      "Average": {
       "temp": 29.83,
-      "precip": 0.07,
+      "precip": 0.17,
       "wind": 10.61
      }
     }
@@ -38,7 +38,7 @@
      },
      "ECMWF": {
       "temp": 29.4,
-      "precip": 0.2,
+      "precip": 0.4,
       "wind": 10.07
      },
      "ICON": {
@@ -48,7 +48,7 @@
      },
      "Average": {
       "temp": 29.25,
-      "precip": 0.07,
+      "precip": 0.13,
       "wind": 11.08
      }
     }
@@ -88,7 +88,7 @@
      },
      "ECMWF": {
       "temp": 26.03,
-      "precip": 0.2,
+      "precip": 0.1,
       "wind": 4.93
      },
      "ICON": {
@@ -98,7 +98,7 @@
      },
      "Average": {
       "temp": 25.45,
-      "precip": 0.2,
+      "precip": 0.17,
       "wind": 5.21
      }
     }
@@ -113,7 +113,7 @@
      },
      "ECMWF": {
       "temp": 25.1,
-      "precip": 0.8,
+      "precip": 0.0,
       "wind": 5.5
      },
      "ICON": {
@@ -123,7 +123,7 @@
      },
      "Average": {
       "temp": 24.94,
-      "precip": 0.3,
+      "precip": 0.03,
       "wind": 5.01
      }
     }
@@ -188,7 +188,7 @@
      },
      "ECMWF": {
       "temp": 28.6,
-      "precip": 0.0,
+      "precip": 0.1,
       "wind": 6.23
      },
      "ICON": {
@@ -198,7 +198,7 @@
      },
      "Average": {
       "temp": 28.61,
-      "precip": 0.03,
+      "precip": 0.07,
       "wind": 7.13
      }
     }
@@ -213,7 +213,7 @@
      },
      "ECMWF": {
       "temp": 30.03,
-      "precip": 1.0,
+      "precip": 0.1,
       "wind": 10.6
      },
      "ICON": {
@@ -223,7 +223,7 @@
      },
      "Average": {
       "temp": 30.15,
-      "precip": 0.33,
+      "precip": 0.03,
       "wind": 10.92
      }
     }
@@ -238,7 +238,7 @@
      },
      "ECMWF": {
       "temp": 29.07,
-      "precip": 0.2,
+      "precip": 0.6,
       "wind": 12.27
      },
      "ICON": {
@@ -248,7 +248,7 @@
      },
      "Average": {
       "temp": 28.96,
-      "precip": 0.07,
+      "precip": 0.2,
       "wind": 11.47
      }
     }
@@ -263,7 +263,7 @@
      },
      "ECMWF": {
       "temp": 27.47,
-      "precip": 0.5,
+      "precip": 0.6,
       "wind": 8.93
      },
      "ICON": {
@@ -273,7 +273,7 @@
      },
      "Average": {
       "temp": 26.77,
-      "precip": 0.6,
+      "precip": 0.63,
       "wind": 8.09
      }
     }
@@ -3636,7 +3636,7 @@
       "wind": 1.37
      },
      "ECMWF": {
-      "temp": -2.67,
+      "temp": -2.87,
       "precip": 0.0,
       "wind": 4.1
      },
@@ -3646,7 +3646,7 @@
       "wind": 1.7
      },
      "Average": {
-      "temp": -1.91,
+      "temp": -1.98,
       "precip": 0.0,
       "wind": 2.39
      }
@@ -3661,7 +3661,7 @@
       "wind": 0.7
      },
      "ECMWF": {
-      "temp": -2.83,
+      "temp": -3.4,
       "precip": 0.0,
       "wind": 3.73
      },
@@ -3671,7 +3671,7 @@
       "wind": 1.73
      },
      "Average": {
-      "temp": -2.06,
+      "temp": -2.25,
       "precip": 0.0,
       "wind": 2.05
      }
@@ -3686,7 +3686,7 @@
       "wind": 0.63
      },
      "ECMWF": {
-      "temp": -2.6,
+      "temp": -3.0,
       "precip": 0.0,
       "wind": 2.4
      },
@@ -3696,7 +3696,7 @@
       "wind": 1.37
      },
      "Average": {
-      "temp": -1.73,
+      "temp": -1.87,
       "precip": 0.0,
       "wind": 1.47
      }
@@ -3711,7 +3711,7 @@
       "wind": 0.77
      },
      "ECMWF": {
-      "temp": -0.47,
+      "temp": -0.7,
       "precip": 0.0,
       "wind": 1.73
      },
@@ -3721,7 +3721,7 @@
       "wind": 1.53
      },
      "Average": {
-      "temp": -0.38,
+      "temp": -0.46,
       "precip": 0.0,
       "wind": 1.34
      }
@@ -3736,7 +3736,7 @@
       "wind": 0.9
      },
      "ECMWF": {
-      "temp": 2.27,
+      "temp": 1.67,
       "precip": 0.0,
       "wind": 1.03
      },
@@ -3746,7 +3746,7 @@
       "wind": 1.0
      },
      "Average": {
-      "temp": 1.24,
+      "temp": 1.04,
       "precip": 0.07,
       "wind": 0.98
      }
@@ -3761,7 +3761,7 @@
       "wind": 2.03
      },
      "ECMWF": {
-      "temp": 1.4,
+      "temp": 1.17,
       "precip": 0.0,
       "wind": 1.03
      },
@@ -3771,7 +3771,7 @@
       "wind": 0.53
      },
      "Average": {
-      "temp": 1.18,
+      "temp": 1.1,
       "precip": 0.03,
       "wind": 1.2
      }
@@ -3786,7 +3786,7 @@
       "wind": 1.37
      },
      "ECMWF": {
-      "temp": 1.33,
+      "temp": 1.0,
       "precip": 0.0,
       "wind": 1.6
      },
@@ -3796,7 +3796,7 @@
       "wind": 0.77
      },
      "Average": {
-      "temp": 1.23,
+      "temp": 1.12,
       "precip": 0.0,
       "wind": 1.25
      }
@@ -3811,7 +3811,7 @@
       "wind": 2.3
      },
      "ECMWF": {
-      "temp": 1.33,
+      "temp": 1.17,
       "precip": 0.0,
       "wind": 2.63
      },
@@ -3821,7 +3821,7 @@
       "wind": 0.53
      },
      "Average": {
-      "temp": 1.12,
+      "temp": 1.07,
       "precip": 0.0,
       "wind": 1.82
      }
@@ -3836,7 +3836,7 @@
       "wind": 2.5
      },
      "ECMWF": {
-      "temp": 0.7,
+      "temp": 0.77,
       "precip": 0.0,
       "wind": 3.67
      },
@@ -3846,7 +3846,7 @@
       "wind": 0.7
      },
      "Average": {
-      "temp": 0.7,
+      "temp": 0.72,
       "precip": 0.0,
       "wind": 2.29
      }
@@ -3861,7 +3861,7 @@
       "wind": 1.63
      },
      "ECMWF": {
-      "temp": -0.1,
+      "temp": -0.17,
       "precip": 0.0,
       "wind": 3.13
      },
@@ -3871,7 +3871,7 @@
       "wind": 0.93
      },
      "Average": {
-      "temp": 0.13,
+      "temp": 0.11,
       "precip": 0.0,
       "wind": 1.9
      }
@@ -3886,7 +3886,7 @@
       "wind": 1.17
      },
      "ECMWF": {
-      "temp": -0.57,
+      "temp": -1.03,
       "precip": 0.0,
       "wind": 2.37
      },
@@ -3896,7 +3896,7 @@
       "wind": 0.8
      },
      "Average": {
-      "temp": -0.16,
+      "temp": -0.31,
       "precip": 0.0,
       "wind": 1.45
      }
@@ -3911,7 +3911,7 @@
       "wind": 1.0
      },
      "ECMWF": {
-      "temp": -0.8,
+      "temp": -1.07,
       "precip": 0.0,
       "wind": 2.2
      },
@@ -3921,7 +3921,7 @@
       "wind": 0.6
      },
      "Average": {
-      "temp": 0.29,
+      "temp": 0.2,
       "precip": 0.0,
       "wind": 1.27
      }
@@ -3936,7 +3936,7 @@
       "wind": 2.07
      },
      "ECMWF": {
-      "temp": 0.27,
+      "temp": 0.0,
       "precip": 0.0,
       "wind": 1.9
      },
@@ -3946,7 +3946,7 @@
       "wind": 0.73
      },
      "Average": {
-      "temp": 1.61,
+      "temp": 1.52,
       "precip": 0.0,
       "wind": 1.57
      }
@@ -3961,7 +3961,7 @@
       "wind": 1.6
      },
      "ECMWF": {
-      "temp": -0.5,
+      "temp": -1.03,
       "precip": 0.0,
       "wind": 0.63
      },
@@ -3971,7 +3971,7 @@
       "wind": 0.77
      },
      "Average": {
-      "temp": 0.74,
+      "temp": 0.57,
       "precip": 0.0,
       "wind": 1.0
      }
@@ -3986,7 +3986,7 @@
       "wind": 2.03
      },
      "ECMWF": {
-      "temp": -1.67,
+      "temp": -1.6,
       "precip": 0.0,
       "wind": 2.07
      },
@@ -3996,7 +3996,7 @@
       "wind": 0.93
      },
      "Average": {
-      "temp": -0.29,
+      "temp": -0.27,
       "precip": 0.0,
       "wind": 1.68
      }
@@ -4011,7 +4011,7 @@
       "wind": 1.7
      },
      "ECMWF": {
-      "temp": -1.5,
+      "temp": -1.63,
       "precip": 0.0,
       "wind": 3.1
      },
@@ -4021,7 +4021,7 @@
       "wind": 1.0
      },
      "Average": {
-      "temp": -0.4,
+      "temp": -0.44,
       "precip": 0.0,
       "wind": 1.93
      }
@@ -4036,7 +4036,7 @@
       "wind": 2.03
      },
      "ECMWF": {
-      "temp": -1.4,
+      "temp": -1.63,
       "precip": 0.0,
       "wind": 2.43
      },
@@ -4046,7 +4046,7 @@
       "wind": 0.87
      },
      "Average": {
-      "temp": -0.54,
+      "temp": -0.62,
       "precip": 0.0,
       "wind": 1.78
      }
@@ -4061,7 +4061,7 @@
       "wind": 1.9
      },
      "ECMWF": {
-      "temp": -1.27,
+      "temp": -1.77,
       "precip": 0.0,
       "wind": 1.77
      },
@@ -4071,7 +4071,7 @@
       "wind": 1.6
      },
      "Average": {
-      "temp": -0.77,
+      "temp": -0.93,
       "precip": 0.0,
       "wind": 1.76
      }
@@ -4086,7 +4086,7 @@
       "wind": 2.13
      },
      "ECMWF": {
-      "temp": -1.03,
+      "temp": -1.47,
       "precip": 0.0,
       "wind": 1.83
      },
@@ -4096,7 +4096,7 @@
       "wind": 1.63
      },
      "Average": {
-      "temp": -0.92,
+      "temp": -1.07,
       "precip": 0.0,
       "wind": 1.86
      }
@@ -4111,7 +4111,7 @@
       "wind": 2.2
      },
      "ECMWF": {
-      "temp": 0.03,
+      "temp": -0.6,
       "precip": 0.0,
       "wind": 1.17
      },
@@ -4121,7 +4121,7 @@
       "wind": 1.3
      },
      "Average": {
-      "temp": -0.14,
+      "temp": -0.35,
       "precip": 0.0,
       "wind": 1.56
      }
@@ -4136,7 +4136,7 @@
       "wind": 2.07
      },
      "ECMWF": {
-      "temp": 1.03,
+      "temp": 0.5,
       "precip": 0.0,
       "wind": 1.77
      },
@@ -4146,7 +4146,7 @@
       "wind": 2.13
      },
      "Average": {
-      "temp": 0.76,
+      "temp": 0.58,
       "precip": 0.0,
       "wind": 1.99
      }
@@ -4161,7 +4161,7 @@
       "wind": 0.9
      },
      "ECMWF": {
-      "temp": -0.23,
+      "temp": -0.17,
       "precip": 0.0,
       "wind": 1.8
      },
@@ -4171,7 +4171,7 @@
       "wind": 1.6
      },
      "Average": {
-      "temp": 0.03,
+      "temp": 0.05,
       "precip": 0.0,
       "wind": 1.43
      }
@@ -4186,7 +4186,7 @@
       "wind": 0.6
      },
      "ECMWF": {
-      "temp": -0.7,
+      "temp": -1.0,
       "precip": 0.0,
       "wind": 1.93
      },
@@ -4196,7 +4196,7 @@
       "wind": 0.77
      },
      "Average": {
-      "temp": -0.41,
+      "temp": -0.51,
       "precip": 0.0,
       "wind": 1.1
      }
@@ -4268,7 +4268,7 @@
      },
      "ECMWF": {
       "temp": 27.67,
-      "precip": 0.2,
+      "precip": 0.0,
       "wind": 10.4
      },
      "ICON": {
@@ -4278,7 +4278,7 @@
      },
      "Average": {
       "temp": 27.79,
-      "precip": 0.07,
+      "precip": 0.0,
       "wind": 9.38
      }
     }
@@ -4293,7 +4293,7 @@
      },
      "ECMWF": {
       "temp": 27.2,
-      "precip": 0.3,
+      "precip": 0.2,
       "wind": 10.93
      },
      "ICON": {
@@ -4303,7 +4303,7 @@
      },
      "Average": {
       "temp": 27.47,
-      "precip": 0.1,
+      "precip": 0.07,
       "wind": 10.03
      }
     }
@@ -4318,7 +4318,7 @@
      },
      "ECMWF": {
       "temp": 26.97,
-      "precip": 0.3,
+      "precip": 0.2,
       "wind": 10.5
      },
      "ICON": {
@@ -4328,7 +4328,7 @@
      },
      "Average": {
       "temp": 27.24,
-      "precip": 0.13,
+      "precip": 0.1,
       "wind": 9.99
      }
     }
@@ -4343,7 +4343,7 @@
      },
      "ECMWF": {
       "temp": 27.47,
-      "precip": 0.5,
+      "precip": 0.6,
       "wind": 11.07
      },
      "ICON": {
@@ -4353,7 +4353,7 @@
      },
      "Average": {
       "temp": 28.14,
-      "precip": 0.33,
+      "precip": 0.37,
       "wind": 10.68
      }
     }
@@ -4368,7 +4368,7 @@
      },
      "ECMWF": {
       "temp": 29.83,
-      "precip": 0.4,
+      "precip": 0.3,
       "wind": 12.87
      },
      "ICON": {
@@ -4378,7 +4378,7 @@
      },
      "Average": {
       "temp": 30.82,
-      "precip": 0.17,
+      "precip": 0.13,
       "wind": 12.56
      }
     }
@@ -4393,7 +4393,7 @@
      },
      "ECMWF": {
       "temp": 30.43,
-      "precip": 0.1,
+      "precip": 0.6,
       "wind": 13.43
      },
      "ICON": {
@@ -4403,7 +4403,7 @@
      },
      "Average": {
       "temp": 31.53,
-      "precip": 0.03,
+      "precip": 0.2,
       "wind": 13.28
      }
     }
@@ -4443,7 +4443,7 @@
      },
      "ECMWF": {
       "temp": 27.37,
-      "precip": 0.5,
+      "precip": 0.8,
       "wind": 10.13
      },
      "ICON": {
@@ -4453,7 +4453,7 @@
      },
      "Average": {
       "temp": 27.78,
-      "precip": 0.17,
+      "precip": 0.27,
       "wind": 10.0
      }
     }
@@ -4467,7 +4467,7 @@
       "wind": 9.43
      },
      "ECMWF": {
-      "temp": 26.8,
+      "temp": 25.67,
       "precip": 2.4,
       "wind": 10.43
      },
@@ -4477,7 +4477,7 @@
       "wind": 10.23
      },
      "Average": {
-      "temp": 27.46,
+      "temp": 27.08,
       "precip": 0.8,
       "wind": 10.03
      }
@@ -4492,7 +4492,7 @@
       "wind": 9.1
      },
      "ECMWF": {
-      "temp": 26.47,
+      "temp": 25.9,
       "precip": 0.3,
       "wind": 9.2
      },
@@ -4502,7 +4502,7 @@
       "wind": 9.53
      },
      "Average": {
-      "temp": 27.21,
+      "temp": 27.02,
       "precip": 0.17,
       "wind": 9.28
      }
@@ -4517,7 +4517,7 @@
       "wind": 8.13
      },
      "ECMWF": {
-      "temp": 26.53,
+      "temp": 25.9,
       "precip": 0.7,
       "wind": 8.37
      },
@@ -4527,7 +4527,7 @@
       "wind": 9.9
      },
      "Average": {
-      "temp": 27.08,
+      "temp": 26.87,
       "precip": 0.67,
       "wind": 8.8
      }
@@ -4542,7 +4542,7 @@
       "wind": 8.7
      },
      "ECMWF": {
-      "temp": 27.03,
+      "temp": 26.97,
       "precip": 0.6,
       "wind": 9.53
      },
@@ -4552,7 +4552,7 @@
       "wind": 10.73
      },
      "Average": {
-      "temp": 27.88,
+      "temp": 27.86,
       "precip": 0.27,
       "wind": 9.65
      }
@@ -4567,7 +4567,7 @@
       "wind": 10.73
      },
      "ECMWF": {
-      "temp": 30.07,
+      "temp": 29.77,
       "precip": 0.3,
       "wind": 12.5
      },
@@ -4577,7 +4577,7 @@
       "wind": 12.7
      },
      "Average": {
-      "temp": 30.47,
+      "temp": 30.37,
       "precip": 0.23,
       "wind": 11.98
      }
@@ -4592,7 +4592,7 @@
       "wind": 10.73
      },
      "ECMWF": {
-      "temp": 29.2,
+      "temp": 30.03,
       "precip": 0.0,
       "wind": 11.97
      },
@@ -4602,7 +4602,7 @@
       "wind": 13.33
      },
      "Average": {
-      "temp": 30.82,
+      "temp": 31.1,
       "precip": 0.03,
       "wind": 12.01
      }
@@ -4617,7 +4617,7 @@
       "wind": 9.7
      },
      "ECMWF": {
-      "temp": 28.3,
+      "temp": 28.93,
       "precip": 0.0,
       "wind": 11.27
      },
@@ -4627,7 +4627,7 @@
       "wind": 12.17
      },
      "Average": {
-      "temp": 29.06,
+      "temp": 29.27,
       "precip": 0.0,
       "wind": 11.05
      }
@@ -4642,7 +4642,7 @@
       "wind": 8.8
      },
      "ECMWF": {
-      "temp": 27.53,
+      "temp": 27.7,
       "precip": 0.4,
       "wind": 9.33
      },
@@ -4652,7 +4652,7 @@
       "wind": 10.07
      },
      "Average": {
-      "temp": 27.68,
+      "temp": 27.73,
       "precip": 0.13,
       "wind": 9.4
      }
@@ -4667,7 +4667,7 @@
       "wind": 8.17
      },
      "ECMWF": {
-      "temp": 26.7,
+      "temp": 26.9,
       "precip": 0.9,
       "wind": 9.4
      },
@@ -4677,7 +4677,7 @@
       "wind": 9.53
      },
      "Average": {
-      "temp": 27.3,
+      "temp": 27.37,
       "precip": 0.43,
       "wind": 9.03
      }
@@ -4692,7 +4692,7 @@
       "wind": 7.27
      },
      "ECMWF": {
-      "temp": 25.43,
+      "temp": 25.27,
       "precip": 1.4,
       "wind": 7.93
      },
@@ -4702,7 +4702,7 @@
       "wind": 8.57
      },
      "Average": {
-      "temp": 26.5,
+      "temp": 26.45,
       "precip": 1.07,
       "wind": 7.92
      }
@@ -4717,7 +4717,7 @@
       "wind": 5.47
      },
      "ECMWF": {
-      "temp": 24.6,
+      "temp": 24.73,
       "precip": 1.3,
       "wind": 7.7
      },
@@ -4727,7 +4727,7 @@
       "wind": 9.43
      },
      "Average": {
-      "temp": 25.86,
+      "temp": 25.9,
       "precip": 0.77,
       "wind": 7.53
      }
@@ -4767,7 +4767,7 @@
       "wind": 9.2
      },
      "ECMWF": {
-      "temp": 29.43,
+      "temp": 29.53,
       "precip": 0.8,
       "wind": 10.17
      },
@@ -4777,7 +4777,7 @@
       "wind": 11.53
      },
      "Average": {
-      "temp": 30.05,
+      "temp": 30.09,
       "precip": 0.4,
       "wind": 10.3
      }
@@ -4792,7 +4792,7 @@
       "wind": 9.9
      },
      "ECMWF": {
-      "temp": 30.23,
+      "temp": 30.3,
       "precip": 0.6,
       "wind": 11.63
      },
@@ -4802,7 +4802,7 @@
       "wind": 12.57
      },
      "Average": {
-      "temp": 30.87,
+      "temp": 30.89,
       "precip": 0.23,
       "wind": 11.37
      }
@@ -4817,7 +4817,7 @@
       "wind": 8.9
      },
      "ECMWF": {
-      "temp": 28.83,
+      "temp": 29.0,
       "precip": 0.0,
       "wind": 10.97
      },
@@ -4827,7 +4827,7 @@
       "wind": 11.3
      },
      "Average": {
-      "temp": 29.3,
+      "temp": 29.36,
       "precip": 0.0,
       "wind": 10.39
      }
@@ -4842,7 +4842,7 @@
       "wind": 7.57
      },
      "ECMWF": {
-      "temp": 27.53,
+      "temp": 27.73,
       "precip": 0.0,
       "wind": 8.47
      },
@@ -4852,7 +4852,7 @@
       "wind": 8.1
      },
      "Average": {
-      "temp": 27.72,
+      "temp": 27.79,
       "precip": 0.0,
       "wind": 8.05
      }
@@ -4867,7 +4867,7 @@
       "wind": 7.87
      },
      "ECMWF": {
-      "temp": 27.37,
+      "temp": 27.33,
       "precip": 0.6,
       "wind": 10.2
      },
@@ -4877,7 +4877,7 @@
       "wind": 8.43
      },
      "Average": {
-      "temp": 27.48,
+      "temp": 27.47,
       "precip": 0.3,
       "wind": 8.83
      }
@@ -4892,7 +4892,7 @@
       "wind": 6.97
      },
      "ECMWF": {
-      "temp": 26.4,
+      "temp": 26.57,
       "precip": 0.2,
       "wind": 9.97
      },
@@ -4902,7 +4902,7 @@
       "wind": 9.07
      },
      "Average": {
-      "temp": 26.95,
+      "temp": 27.01,
       "precip": 0.2,
       "wind": 8.67
      }
@@ -4917,7 +4917,7 @@
       "wind": 6.77
      },
      "ECMWF": {
-      "temp": 26.03,
+      "temp": 26.2,
       "precip": 0.3,
       "wind": 9.63
      },
@@ -4927,7 +4927,7 @@
       "wind": 8.63
      },
      "Average": {
-      "temp": 26.74,
+      "temp": 26.8,
       "precip": 0.33,
       "wind": 8.34
      }
@@ -4942,7 +4942,7 @@
       "wind": 8.17
      },
      "ECMWF": {
-      "temp": 28.0,
+      "temp": 27.1,
       "precip": 0.6,
       "wind": 9.9
      },
@@ -4952,7 +4952,7 @@
       "wind": 11.03
      },
      "Average": {
-      "temp": 28.18,
+      "temp": 27.88,
       "precip": 0.3,
       "wind": 9.7
      }
@@ -4967,7 +4967,7 @@
       "wind": 11.47
      },
      "ECMWF": {
-      "temp": 30.97,
+      "temp": 30.27,
       "precip": 0.3,
       "wind": 12.2
      },
@@ -4977,7 +4977,7 @@
       "wind": 14.63
      },
      "Average": {
-      "temp": 31.05,
+      "temp": 30.81,
       "precip": 0.1,
       "wind": 12.77
      }
@@ -4992,7 +4992,7 @@
       "wind": 11.7
      },
      "ECMWF": {
-      "temp": 31.1,
+      "temp": 30.77,
       "precip": 0.0,
       "wind": 13.63
      },
@@ -5002,7 +5002,7 @@
       "wind": 15.37
      },
      "Average": {
-      "temp": 31.55,
+      "temp": 31.44,
       "precip": 0.0,
       "wind": 13.57
      }
@@ -5017,7 +5017,7 @@
       "wind": 10.07
      },
      "ECMWF": {
-      "temp": 29.17,
+      "temp": 29.0,
       "precip": 0.0,
       "wind": 11.97
      },
@@ -5027,7 +5027,7 @@
       "wind": 13.23
      },
      "Average": {
-      "temp": 29.58,
+      "temp": 29.52,
       "precip": 0.0,
       "wind": 11.76
      }
@@ -5042,7 +5042,7 @@
       "wind": 9.07
      },
      "ECMWF": {
-      "temp": 27.57,
+      "temp": 27.43,
       "precip": 0.0,
       "wind": 9.43
      },
@@ -5052,7 +5052,7 @@
       "wind": 10.43
      },
      "Average": {
-      "temp": 27.79,
+      "temp": 27.74,
       "precip": 0.0,
       "wind": 9.64
      }
@@ -5348,7 +5348,7 @@
       "wind": 18.83
      },
      "ECMWF": {
-      "temp": 15.77,
+      "temp": 15.83,
       "precip": 0.0,
       "wind": 12.23
      },
@@ -5358,7 +5358,7 @@
       "wind": 15.13
      },
      "Average": {
-      "temp": 16.17,
+      "temp": 16.19,
       "precip": 0.0,
       "wind": 15.4
      }
@@ -5373,7 +5373,7 @@
       "wind": 19.1
      },
      "ECMWF": {
-      "temp": 15.97,
+      "temp": 16.0,
       "precip": 0.0,
       "wind": 12.73
      },
@@ -5383,7 +5383,7 @@
       "wind": 15.5
      },
      "Average": {
-      "temp": 16.33,
+      "temp": 16.34,
       "precip": 0.0,
       "wind": 15.78
      }
@@ -5423,7 +5423,7 @@
       "wind": 20.4
      },
      "ECMWF": {
-      "temp": 17.87,
+      "temp": 17.6,
       "precip": 0.6,
       "wind": 14.2
      },
@@ -5433,7 +5433,7 @@
       "wind": 18.03
      },
      "Average": {
-      "temp": 17.82,
+      "temp": 17.73,
       "precip": 0.2,
       "wind": 17.54
      }
@@ -5473,7 +5473,7 @@
       "wind": 17.53
      },
      "ECMWF": {
-      "temp": 15.9,
+      "temp": 15.77,
       "precip": 0.0,
       "wind": 11.63
      },
@@ -5483,7 +5483,7 @@
       "wind": 15.67
      },
      "Average": {
-      "temp": 16.32,
+      "temp": 16.28,
       "precip": 0.0,
       "wind": 14.94
      }
@@ -5498,7 +5498,7 @@
       "wind": 17.73
      },
      "ECMWF": {
-      "temp": 15.93,
+      "temp": 15.8,
       "precip": 0.0,
       "wind": 11.97
      },
@@ -5508,7 +5508,7 @@
       "wind": 15.47
      },
      "Average": {
-      "temp": 16.28,
+      "temp": 16.23,
       "precip": 0.0,
       "wind": 15.06
      }
@@ -5523,7 +5523,7 @@
       "wind": 17.57
      },
      "ECMWF": {
-      "temp": 15.93,
+      "temp": 15.7,
       "precip": 0.0,
       "wind": 12.37
      },
@@ -5533,7 +5533,7 @@
       "wind": 15.6
      },
      "Average": {
-      "temp": 16.22,
+      "temp": 16.15,
       "precip": 0.0,
       "wind": 15.18
      }
@@ -5548,7 +5548,7 @@
       "wind": 17.73
      },
      "ECMWF": {
-      "temp": 16.0,
+      "temp": 16.07,
       "precip": 0.0,
       "wind": 12.33
      },
@@ -5558,7 +5558,7 @@
       "wind": 15.43
      },
      "Average": {
-      "temp": 16.17,
+      "temp": 16.19,
       "precip": 0.0,
       "wind": 15.16
      }
@@ -5598,7 +5598,7 @@
       "wind": 18.4
      },
      "ECMWF": {
-      "temp": 16.83,
+      "temp": 16.87,
       "precip": 0.0,
       "wind": 11.8
      },
@@ -5608,7 +5608,7 @@
       "wind": 15.8
      },
      "Average": {
-      "temp": 16.76,
+      "temp": 16.77,
       "precip": 0.0,
       "wind": 15.33
      }
@@ -5623,7 +5623,7 @@
       "wind": 20.0
      },
      "ECMWF": {
-      "temp": 17.67,
+      "temp": 17.9,
       "precip": 0.2,
       "wind": 12.57
      },
@@ -5633,7 +5633,7 @@
       "wind": 15.87
      },
      "Average": {
-      "temp": 17.63,
+      "temp": 17.71,
       "precip": 0.07,
       "wind": 16.15
      }
@@ -5648,7 +5648,7 @@
       "wind": 17.37
      },
      "ECMWF": {
-      "temp": 16.97,
+      "temp": 17.33,
       "precip": 0.1,
       "wind": 11.1
      },
@@ -5658,7 +5658,7 @@
       "wind": 14.27
      },
      "Average": {
-      "temp": 17.24,
+      "temp": 17.36,
       "precip": 0.03,
       "wind": 14.25
      }
@@ -5673,7 +5673,7 @@
       "wind": 13.7
      },
      "ECMWF": {
-      "temp": 15.3,
+      "temp": 15.5,
       "precip": 0.0,
       "wind": 8.83
      },
@@ -5683,7 +5683,7 @@
       "wind": 12.57
      },
      "Average": {
-      "temp": 15.94,
+      "temp": 16.01,
       "precip": 0.0,
       "wind": 11.7
      }
@@ -5698,7 +5698,7 @@
       "wind": 13.9
      },
      "ECMWF": {
-      "temp": 14.87,
+      "temp": 15.1,
       "precip": 0.0,
       "wind": 8.63
      },
@@ -5708,7 +5708,7 @@
       "wind": 12.5
      },
      "Average": {
-      "temp": 15.67,
+      "temp": 15.74,
       "precip": 0.0,
       "wind": 11.68
      }
@@ -5723,7 +5723,7 @@
       "wind": 14.17
      },
      "ECMWF": {
-      "temp": 14.93,
+      "temp": 15.07,
       "precip": 0.0,
       "wind": 9.17
      },
@@ -5733,7 +5733,7 @@
       "wind": 12.67
      },
      "Average": {
-      "temp": 15.64,
+      "temp": 15.69,
       "precip": 0.0,
       "wind": 12.0
      }
@@ -5748,7 +5748,7 @@
       "wind": 13.03
      },
      "ECMWF": {
-      "temp": 14.47,
+      "temp": 15.0,
       "precip": 0.0,
       "wind": 8.1
      },
@@ -5758,7 +5758,7 @@
       "wind": 11.87
      },
      "Average": {
-      "temp": 15.31,
+      "temp": 15.49,
       "precip": 0.0,
       "wind": 11.0
      }
@@ -5773,7 +5773,7 @@
       "wind": 12.07
      },
      "ECMWF": {
-      "temp": 14.03,
+      "temp": 14.77,
       "precip": 0.0,
       "wind": 6.9
      },
@@ -5783,7 +5783,7 @@
       "wind": 10.7
      },
      "Average": {
-      "temp": 14.95,
+      "temp": 15.2,
       "precip": 0.0,
       "wind": 9.89
      }
@@ -5798,7 +5798,7 @@
       "wind": 11.2
      },
      "ECMWF": {
-      "temp": 15.97,
+      "temp": 16.33,
       "precip": 0.0,
       "wind": 7.47
      },
@@ -5808,7 +5808,7 @@
       "wind": 10.1
      },
      "Average": {
-      "temp": 16.19,
+      "temp": 16.31,
       "precip": 0.0,
       "wind": 9.59
      }
@@ -5823,7 +5823,7 @@
       "wind": 10.8
      },
      "ECMWF": {
-      "temp": 17.6,
+      "temp": 17.63,
       "precip": 0.0,
       "wind": 7.5
      },
@@ -5833,7 +5833,7 @@
       "wind": 10.0
      },
      "Average": {
-      "temp": 17.58,
+      "temp": 17.59,
       "precip": 0.0,
       "wind": 9.43
      }
@@ -5848,7 +5848,7 @@
       "wind": 8.63
      },
      "ECMWF": {
-      "temp": 16.77,
+      "temp": 16.9,
       "precip": 0.0,
       "wind": 5.33
      },
@@ -5858,7 +5858,7 @@
       "wind": 8.27
      },
      "Average": {
-      "temp": 17.1,
+      "temp": 17.14,
       "precip": 0.0,
       "wind": 7.41
      }
@@ -5873,7 +5873,7 @@
       "wind": 7.5
      },
      "ECMWF": {
-      "temp": 12.87,
+      "temp": 13.7,
       "precip": 0.0,
       "wind": 1.87
      },
@@ -5883,7 +5883,7 @@
       "wind": 5.03
      },
      "Average": {
-      "temp": 14.69,
+      "temp": 14.97,
       "precip": 0.0,
       "wind": 4.8
      }
@@ -6154,7 +6154,7 @@
       "wind": 17.4
      },
      "ECMWF": {
-      "temp": 14.03,
+      "temp": 13.97,
       "precip": 0.0,
       "wind": 7.23
      },
@@ -6164,7 +6164,7 @@
       "wind": 8.5
      },
      "Average": {
-      "temp": 15.04,
+      "temp": 15.02,
       "precip": 0.0,
       "wind": 11.04
      }
@@ -6204,7 +6204,7 @@
       "wind": 19.3
      },
      "ECMWF": {
-      "temp": 13.8,
+      "temp": 13.93,
       "precip": 0.0,
       "wind": 7.17
      },
@@ -6214,7 +6214,7 @@
       "wind": 9.7
      },
      "Average": {
-      "temp": 15.11,
+      "temp": 15.16,
       "precip": 0.0,
       "wind": 12.06
      }
@@ -6229,7 +6229,7 @@
       "wind": 19.73
      },
      "ECMWF": {
-      "temp": 15.73,
+      "temp": 15.8,
       "precip": 0.0,
       "wind": 8.13
      },
@@ -6239,7 +6239,7 @@
       "wind": 11.93
      },
      "Average": {
-      "temp": 16.39,
+      "temp": 16.41,
       "precip": 0.0,
       "wind": 13.26
      }
@@ -6254,7 +6254,7 @@
       "wind": 20.57
      },
      "ECMWF": {
-      "temp": 18.7,
+      "temp": 18.73,
       "precip": 0.0,
       "wind": 11.83
      },
@@ -6264,7 +6264,7 @@
       "wind": 16.3
      },
      "Average": {
-      "temp": 18.52,
+      "temp": 18.53,
       "precip": 0.0,
       "wind": 16.23
      }
@@ -6279,7 +6279,7 @@
       "wind": 19.27
      },
      "ECMWF": {
-      "temp": 18.33,
+      "temp": 18.37,
       "precip": 0.0,
       "wind": 10.87
      },
@@ -6289,7 +6289,7 @@
       "wind": 15.6
      },
      "Average": {
-      "temp": 18.23,
+      "temp": 18.25,
       "precip": 0.0,
       "wind": 15.25
      }
@@ -6304,7 +6304,7 @@
       "wind": 17.6
      },
      "ECMWF": {
-      "temp": 15.33,
+      "temp": 15.4,
       "precip": 0.0,
       "wind": 8.4
      },
@@ -6314,7 +6314,7 @@
       "wind": 10.6
      },
      "Average": {
-      "temp": 16.08,
+      "temp": 16.1,
       "precip": 0.0,
       "wind": 12.2
      }
@@ -6329,7 +6329,7 @@
       "wind": 15.6
      },
      "ECMWF": {
-      "temp": 14.87,
+      "temp": 14.83,
       "precip": 0.0,
       "wind": 8.1
      },
@@ -6339,7 +6339,7 @@
       "wind": 9.2
      },
      "Average": {
-      "temp": 15.55,
+      "temp": 15.53,
       "precip": 0.0,
       "wind": 10.97
      }
@@ -6354,7 +6354,7 @@
       "wind": 14.8
      },
      "ECMWF": {
-      "temp": 14.67,
+      "temp": 14.57,
       "precip": 0.0,
       "wind": 8.03
      },
@@ -6364,7 +6364,7 @@
       "wind": 10.1
      },
      "Average": {
-      "temp": 15.29,
+      "temp": 15.26,
       "precip": 0.0,
       "wind": 10.98
      }
@@ -6379,7 +6379,7 @@
       "wind": 14.73
      },
      "ECMWF": {
-      "temp": 14.7,
+      "temp": 14.63,
       "precip": 0.0,
       "wind": 7.77
      },
@@ -6389,7 +6389,7 @@
       "wind": 10.43
      },
      "Average": {
-      "temp": 15.2,
+      "temp": 15.18,
       "precip": 0.0,
       "wind": 10.98
      }
@@ -6404,7 +6404,7 @@
       "wind": 14.2
      },
      "ECMWF": {
-      "temp": 14.53,
+      "temp": 14.47,
       "precip": 0.0,
       "wind": 8.77
      },
@@ -6414,7 +6414,7 @@
       "wind": 10.43
      },
      "Average": {
-      "temp": 15.06,
+      "temp": 15.04,
       "precip": 0.0,
       "wind": 11.13
      }
@@ -6429,7 +6429,7 @@
       "wind": 15.2
      },
      "ECMWF": {
-      "temp": 16.17,
+      "temp": 16.2,
       "precip": 0.0,
       "wind": 9.3
      },
@@ -6439,7 +6439,7 @@
       "wind": 12.0
      },
      "Average": {
-      "temp": 16.36,
+      "temp": 16.37,
       "precip": 0.0,
       "wind": 12.17
      }
@@ -6454,7 +6454,7 @@
       "wind": 20.2
      },
      "ECMWF": {
-      "temp": 18.83,
+      "temp": 18.97,
       "precip": 0.0,
       "wind": 10.73
      },
@@ -6464,7 +6464,7 @@
       "wind": 15.07
      },
      "Average": {
-      "temp": 18.6,
+      "temp": 18.65,
       "precip": 0.0,
       "wind": 15.33
      }
@@ -6479,7 +6479,7 @@
       "wind": 16.97
      },
      "ECMWF": {
-      "temp": 18.17,
+      "temp": 18.3,
       "precip": 0.0,
       "wind": 10.33
      },
@@ -6489,7 +6489,7 @@
       "wind": 13.23
      },
      "Average": {
-      "temp": 18.22,
+      "temp": 18.27,
       "precip": 0.0,
       "wind": 13.51
      }
@@ -6504,7 +6504,7 @@
       "wind": 12.53
      },
      "ECMWF": {
-      "temp": 15.07,
+      "temp": 15.23,
       "precip": 0.0,
       "wind": 7.83
      },
@@ -6514,7 +6514,7 @@
       "wind": 8.4
      },
      "Average": {
-      "temp": 15.85,
+      "temp": 15.9,
       "precip": 0.0,
       "wind": 9.59
      }
@@ -6529,7 +6529,7 @@
       "wind": 11.17
      },
      "ECMWF": {
-      "temp": 14.0,
+      "temp": 14.37,
       "precip": 0.0,
       "wind": 7.37
      },
@@ -6539,7 +6539,7 @@
       "wind": 6.43
      },
      "Average": {
-      "temp": 14.9,
+      "temp": 15.02,
       "precip": 0.0,
       "wind": 8.32
      }
@@ -6554,7 +6554,7 @@
       "wind": 11.3
      },
      "ECMWF": {
-      "temp": 13.53,
+      "temp": 13.87,
       "precip": 0.0,
       "wind": 6.5
      },
@@ -6564,7 +6564,7 @@
       "wind": 5.93
      },
      "Average": {
-      "temp": 14.51,
+      "temp": 14.62,
       "precip": 0.0,
       "wind": 7.91
      }
@@ -6579,7 +6579,7 @@
       "wind": 10.33
      },
      "ECMWF": {
-      "temp": 12.97,
+      "temp": 13.5,
       "precip": 0.0,
       "wind": 5.97
      },
@@ -6589,7 +6589,7 @@
       "wind": 4.77
      },
      "Average": {
-      "temp": 13.95,
+      "temp": 14.12,
       "precip": 0.0,
       "wind": 7.02
      }
@@ -6604,7 +6604,7 @@
       "wind": 8.63
      },
      "ECMWF": {
-      "temp": 12.6,
+      "temp": 13.23,
       "precip": 0.0,
       "wind": 5.8
      },
@@ -6614,7 +6614,7 @@
       "wind": 4.03
      },
      "Average": {
-      "temp": 13.41,
+      "temp": 13.62,
       "precip": 0.0,
       "wind": 6.15
      }
@@ -6629,7 +6629,7 @@
       "wind": 7.13
      },
      "ECMWF": {
-      "temp": 15.03,
+      "temp": 15.47,
       "precip": 0.0,
       "wind": 7.0
      },
@@ -6639,7 +6639,7 @@
       "wind": 4.03
      },
      "Average": {
-      "temp": 14.89,
+      "temp": 15.03,
       "precip": 0.0,
       "wind": 6.05
      }
@@ -6654,7 +6654,7 @@
       "wind": 6.23
      },
      "ECMWF": {
-      "temp": 18.33,
+      "temp": 18.43,
       "precip": 0.0,
       "wind": 5.2
      },
@@ -6664,7 +6664,7 @@
       "wind": 6.43
      },
      "Average": {
-      "temp": 18.17,
+      "temp": 18.2,
       "precip": 0.0,
       "wind": 5.95
      }
@@ -6679,7 +6679,7 @@
       "wind": 5.43
      },
      "ECMWF": {
-      "temp": 18.5,
+      "temp": 18.17,
       "precip": 0.0,
       "wind": 4.17
      },
@@ -6689,7 +6689,7 @@
       "wind": 5.0
      },
      "Average": {
-      "temp": 18.72,
+      "temp": 18.61,
       "precip": 0.0,
       "wind": 4.87
      }
@@ -6704,7 +6704,7 @@
       "wind": 5.97
      },
      "ECMWF": {
-      "temp": 14.27,
+      "temp": 14.5,
       "precip": 0.0,
       "wind": 3.03
      },
@@ -6714,7 +6714,7 @@
       "wind": 2.67
      },
      "Average": {
-      "temp": 15.81,
+      "temp": 15.89,
       "precip": 0.0,
       "wind": 3.89
      }
@@ -6761,7 +6761,7 @@
      },
      "ECMWF": {
       "temp": 24.9,
-      "precip": 0.1,
+      "precip": 0.0,
       "wind": 5.43
      },
      "ICON": {
@@ -6771,7 +6771,7 @@
      },
      "Average": {
       "temp": 25.48,
-      "precip": 0.53,
+      "precip": 0.5,
       "wind": 3.64
      }
     }
@@ -6811,7 +6811,7 @@
      },
      "ECMWF": {
       "temp": 26.63,
-      "precip": 0.1,
+      "precip": 0.0,
       "wind": 3.93
      },
      "ICON": {
@@ -6821,7 +6821,7 @@
      },
      "Average": {
       "temp": 26.74,
-      "precip": 0.03,
+      "precip": 0.0,
       "wind": 2.9
      }
     }
@@ -6836,7 +6836,7 @@
      },
      "ECMWF": {
       "temp": 28.9,
-      "precip": 0.3,
+      "precip": 0.2,
       "wind": 5.33
      },
      "ICON": {
@@ -6846,7 +6846,7 @@
      },
      "Average": {
       "temp": 29.58,
-      "precip": 0.5,
+      "precip": 0.47,
       "wind": 4.72
      }
     }
@@ -6861,7 +6861,7 @@
      },
      "ECMWF": {
       "temp": 29.63,
-      "precip": 1.0,
+      "precip": 0.2,
       "wind": 5.93
      },
      "ICON": {
@@ -6871,7 +6871,7 @@
      },
      "Average": {
       "temp": 29.95,
-      "precip": 0.83,
+      "precip": 0.57,
       "wind": 5.53
      }
     }
@@ -6886,7 +6886,7 @@
      },
      "ECMWF": {
       "temp": 28.43,
-      "precip": 0.9,
+      "precip": 0.4,
       "wind": 6.7
      },
      "ICON": {
@@ -6896,7 +6896,7 @@
      },
      "Average": {
       "temp": 28.89,
-      "precip": 0.5,
+      "precip": 0.33,
       "wind": 6.1
      }
     }
@@ -6911,7 +6911,7 @@
      },
      "ECMWF": {
       "temp": 26.4,
-      "precip": 0.1,
+      "precip": 0.0,
       "wind": 7.13
      },
      "ICON": {
@@ -6921,7 +6921,7 @@
      },
      "Average": {
       "temp": 26.61,
-      "precip": 0.03,
+      "precip": 0.0,
       "wind": 6.02
      }
     }
@@ -6961,7 +6961,7 @@
      },
      "ECMWF": {
       "temp": 24.63,
-      "precip": 0.0,
+      "precip": 0.2,
       "wind": 7.07
      },
      "ICON": {
@@ -6971,7 +6971,7 @@
      },
      "Average": {
       "temp": 24.99,
-      "precip": 0.0,
+      "precip": 0.07,
       "wind": 5.22
      }
     }
@@ -6985,7 +6985,7 @@
       "wind": 3.23
      },
      "ECMWF": {
-      "temp": 23.97,
+      "temp": 24.1,
       "precip": 0.0,
       "wind": 6.43
      },
@@ -6995,7 +6995,7 @@
       "wind": 4.5
      },
      "Average": {
-      "temp": 24.5,
+      "temp": 24.54,
       "precip": 0.0,
       "wind": 4.72
      }
@@ -7010,7 +7010,7 @@
       "wind": 3.5
      },
      "ECMWF": {
-      "temp": 25.83,
+      "temp": 25.97,
       "precip": 0.1,
       "wind": 7.33
      },
@@ -7020,7 +7020,7 @@
       "wind": 5.73
      },
      "Average": {
-      "temp": 25.94,
+      "temp": 25.99,
       "precip": 0.03,
       "wind": 5.52
      }
@@ -7035,7 +7035,7 @@
       "wind": 5.63
      },
      "ECMWF": {
-      "temp": 28.6,
+      "temp": 28.97,
       "precip": 1.4,
       "wind": 9.07
      },
@@ -7045,7 +7045,7 @@
       "wind": 7.83
      },
      "Average": {
-      "temp": 28.62,
+      "temp": 28.75,
       "precip": 0.93,
       "wind": 7.51
      }
@@ -7060,7 +7060,7 @@
       "wind": 5.17
      },
      "ECMWF": {
-      "temp": 28.13,
+      "temp": 28.33,
       "precip": 2.1,
       "wind": 9.67
      },
@@ -7070,7 +7070,7 @@
       "wind": 9.3
      },
      "Average": {
-      "temp": 27.92,
+      "temp": 27.99,
       "precip": 1.1,
       "wind": 8.05
      }
@@ -7085,7 +7085,7 @@
       "wind": 4.57
      },
      "ECMWF": {
-      "temp": 26.97,
+      "temp": 27.4,
       "precip": 0.2,
       "wind": 9.9
      },
@@ -7095,7 +7095,7 @@
       "wind": 9.07
      },
      "Average": {
-      "temp": 26.8,
+      "temp": 26.94,
       "precip": 0.53,
       "wind": 7.85
      }
@@ -7110,7 +7110,7 @@
       "wind": 5.67
      },
      "ECMWF": {
-      "temp": 25.0,
+      "temp": 25.37,
       "precip": 0.0,
       "wind": 10.27
      },
@@ -7120,7 +7120,7 @@
       "wind": 8.7
      },
      "Average": {
-      "temp": 25.23,
+      "temp": 25.36,
       "precip": 0.1,
       "wind": 8.21
      }
@@ -7135,7 +7135,7 @@
       "wind": 6.37
      },
      "ECMWF": {
-      "temp": 24.27,
+      "temp": 24.63,
       "precip": 0.0,
       "wind": 9.93
      },
@@ -7145,7 +7145,7 @@
       "wind": 7.97
      },
      "Average": {
-      "temp": 24.66,
+      "temp": 24.78,
       "precip": 0.1,
       "wind": 8.09
      }
@@ -7160,7 +7160,7 @@
       "wind": 5.53
      },
      "ECMWF": {
-      "temp": 24.23,
+      "temp": 24.43,
       "precip": 0.0,
       "wind": 9.9
      },
@@ -7170,7 +7170,7 @@
       "wind": 7.77
      },
      "Average": {
-      "temp": 24.39,
+      "temp": 24.46,
       "precip": 0.13,
       "wind": 7.73
      }
@@ -7210,7 +7210,7 @@
       "wind": 5.17
      },
      "ECMWF": {
-      "temp": 25.23,
+      "temp": 25.33,
       "precip": 0.3,
       "wind": 11.53
      },
@@ -7220,7 +7220,7 @@
       "wind": 7.97
      },
      "Average": {
-      "temp": 25.22,
+      "temp": 25.25,
       "precip": 0.13,
       "wind": 8.22
      }
@@ -7235,7 +7235,7 @@
       "wind": 5.23
      },
      "ECMWF": {
-      "temp": 27.43,
+      "temp": 27.9,
       "precip": 1.0,
       "wind": 12.2
      },
@@ -7245,7 +7245,7 @@
       "wind": 8.9
      },
      "Average": {
-      "temp": 27.47,
+      "temp": 27.62,
       "precip": 0.4,
       "wind": 8.78
      }
@@ -7260,7 +7260,7 @@
       "wind": 5.73
      },
      "ECMWF": {
-      "temp": 28.2,
+      "temp": 27.77,
       "precip": 2.5,
       "wind": 12.77
      },
@@ -7270,7 +7270,7 @@
       "wind": 10.77
      },
      "Average": {
-      "temp": 28.15,
+      "temp": 28.0,
       "precip": 0.9,
       "wind": 9.76
      }
@@ -7285,7 +7285,7 @@
       "wind": 6.0
      },
      "ECMWF": {
-      "temp": 26.9,
+      "temp": 26.5,
       "precip": 0.4,
       "wind": 12.63
      },
@@ -7295,7 +7295,7 @@
       "wind": 10.97
      },
      "Average": {
-      "temp": 27.23,
+      "temp": 27.1,
       "precip": 0.13,
       "wind": 9.87
      }
@@ -7310,7 +7310,7 @@
       "wind": 6.07
      },
      "ECMWF": {
-      "temp": 25.13,
+      "temp": 25.1,
       "precip": 0.0,
       "wind": 12.53
      },
@@ -7320,7 +7320,7 @@
       "wind": 8.17
      },
      "Average": {
-      "temp": 25.43,
+      "temp": 25.42,
       "precip": 0.0,
       "wind": 8.92
      }
@@ -7335,7 +7335,7 @@
       "wind": 5.7
      },
      "ECMWF": {
-      "temp": 24.77,
+      "temp": 24.83,
       "precip": 0.0,
       "wind": 12.9
      },
@@ -7345,7 +7345,7 @@
       "wind": 7.27
      },
      "Average": {
-      "temp": 24.85,
+      "temp": 24.87,
       "precip": 0.0,
       "wind": 8.62
      }
@@ -7360,7 +7360,7 @@
       "wind": 4.63
      },
      "ECMWF": {
-      "temp": 24.67,
+      "temp": 24.73,
       "precip": 0.0,
       "wind": 9.93
      },
@@ -7370,7 +7370,7 @@
       "wind": 6.13
      },
      "Average": {
-      "temp": 24.41,
+      "temp": 24.43,
       "precip": 0.0,
       "wind": 6.9
      }
@@ -7385,7 +7385,7 @@
       "wind": 4.57
      },
      "ECMWF": {
-      "temp": 24.3,
+      "temp": 24.13,
       "precip": 0.0,
       "wind": 7.93
      },
@@ -7395,7 +7395,7 @@
       "wind": 5.63
      },
      "Average": {
-      "temp": 24.02,
+      "temp": 23.96,
       "precip": 0.0,
       "wind": 6.04
      }
@@ -7410,7 +7410,7 @@
       "wind": 4.77
      },
      "ECMWF": {
-      "temp": 25.9,
+      "temp": 25.77,
       "precip": 0.1,
       "wind": 8.07
      },
@@ -7420,7 +7420,7 @@
       "wind": 5.8
      },
      "Average": {
-      "temp": 25.65,
+      "temp": 25.61,
       "precip": 0.03,
       "wind": 6.21
      }
@@ -7435,7 +7435,7 @@
       "wind": 4.67
      },
      "ECMWF": {
-      "temp": 29.07,
+      "temp": 29.33,
       "precip": 2.2,
       "wind": 7.67
      },
@@ -7445,7 +7445,7 @@
       "wind": 4.77
      },
      "Average": {
-      "temp": 29.48,
+      "temp": 29.56,
       "precip": 0.8,
       "wind": 5.7
      }
@@ -7460,7 +7460,7 @@
       "wind": 2.8
      },
      "ECMWF": {
-      "temp": 29.2,
+      "temp": 30.4,
       "precip": 2.6,
       "wind": 4.97
      },
@@ -7470,7 +7470,7 @@
       "wind": 4.37
      },
      "Average": {
-      "temp": 31.32,
+      "temp": 31.72,
       "precip": 0.93,
       "wind": 4.05
      }
@@ -7485,7 +7485,7 @@
       "wind": 2.83
      },
      "ECMWF": {
-      "temp": 27.83,
+      "temp": 28.17,
       "precip": 1.7,
       "wind": 1.9
      },
@@ -7495,7 +7495,7 @@
       "wind": 2.77
      },
      "Average": {
-      "temp": 29.31,
+      "temp": 29.42,
       "precip": 0.67,
       "wind": 2.5
      }
@@ -7510,7 +7510,7 @@
       "wind": 4.37
      },
      "ECMWF": {
-      "temp": 25.53,
+      "temp": 26.03,
       "precip": 0.4,
       "wind": 3.33
      },
@@ -7520,7 +7520,7 @@
       "wind": 4.3
      },
      "Average": {
-      "temp": 26.82,
+      "temp": 26.99,
       "precip": 0.13,
       "wind": 4.0
      }
@@ -7542,7 +7542,7 @@
      },
      "ECMWF": {
       "temp": 29.07,
-      "precip": 0.0,
+      "precip": 0.1,
       "wind": 10.8
      },
      "ICON": {
@@ -7552,7 +7552,7 @@
      },
      "Average": {
       "temp": 28.38,
-      "precip": 0.0,
+      "precip": 0.03,
       "wind": 8.32
      }
     }
@@ -7567,7 +7567,7 @@
      },
      "ECMWF": {
       "temp": 27.73,
-      "precip": 0.3,
+      "precip": 0.9,
       "wind": 9.27
      },
      "ICON": {
@@ -7577,7 +7577,7 @@
      },
      "Average": {
       "temp": 27.69,
-      "precip": 0.1,
+      "precip": 0.3,
       "wind": 7.12
      }
     }
@@ -7617,7 +7617,7 @@
      },
      "ECMWF": {
       "temp": 27.8,
-      "precip": 0.7,
+      "precip": 1.3,
       "wind": 6.63
      },
      "ICON": {
@@ -7627,7 +7627,7 @@
      },
      "Average": {
       "temp": 27.8,
-      "precip": 0.27,
+      "precip": 0.47,
       "wind": 5.78
      }
     }
@@ -7667,7 +7667,7 @@
      },
      "ECMWF": {
       "temp": 31.03,
-      "precip": 0.1,
+      "precip": 0.2,
       "wind": 9.3
      },
      "ICON": {
@@ -7677,7 +7677,7 @@
      },
      "Average": {
       "temp": 30.8,
-      "precip": 0.1,
+      "precip": 0.13,
       "wind": 8.15
      }
     }
@@ -7717,7 +7717,7 @@
      },
      "ECMWF": {
       "temp": 28.83,
-      "precip": 0.0,
+      "precip": 0.2,
       "wind": 11.2
      },
      "ICON": {
@@ -7727,7 +7727,7 @@
      },
      "Average": {
       "temp": 28.53,
-      "precip": 0.0,
+      "precip": 0.07,
       "wind": 8.58
      }
     }
@@ -7742,7 +7742,7 @@
      },
      "ECMWF": {
       "temp": 28.03,
-      "precip": 0.0,
+      "precip": 0.3,
       "wind": 8.53
      },
      "ICON": {
@@ -7752,7 +7752,7 @@
      },
      "Average": {
       "temp": 28.05,
-      "precip": 0.0,
+      "precip": 0.1,
       "wind": 7.48
      }
     }
@@ -7767,7 +7767,7 @@
      },
      "ECMWF": {
       "temp": 27.1,
-      "precip": 0.3,
+      "precip": 0.5,
       "wind": 6.07
      },
      "ICON": {
@@ -7777,7 +7777,7 @@
      },
      "Average": {
       "temp": 27.48,
-      "precip": 0.1,
+      "precip": 0.17,
       "wind": 5.9
      }
     }
@@ -7791,7 +7791,7 @@
       "wind": 5.73
      },
      "ECMWF": {
-      "temp": 27.03,
+      "temp": 26.33,
       "precip": 1.1,
       "wind": 5.87
      },
@@ -7801,7 +7801,7 @@
       "wind": 4.03
      },
      "Average": {
-      "temp": 26.94,
+      "temp": 26.71,
       "precip": 0.43,
       "wind": 5.21
      }
@@ -7816,7 +7816,7 @@
       "wind": 5.8
      },
      "ECMWF": {
-      "temp": 27.1,
+      "temp": 26.6,
       "precip": 0.3,
       "wind": 6.17
      },
@@ -7826,7 +7826,7 @@
       "wind": 3.83
      },
      "Average": {
-      "temp": 27.28,
+      "temp": 27.11,
       "precip": 0.5,
       "wind": 5.27
      }
@@ -7841,7 +7841,7 @@
       "wind": 7.33
      },
      "ECMWF": {
-      "temp": 29.97,
+      "temp": 28.9,
       "precip": 1.3,
       "wind": 8.87
      },
@@ -7851,7 +7851,7 @@
       "wind": 5.63
      },
      "Average": {
-      "temp": 29.53,
+      "temp": 29.18,
       "precip": 0.83,
       "wind": 7.28
      }
@@ -7866,7 +7866,7 @@
       "wind": 7.63
      },
      "ECMWF": {
-      "temp": 31.2,
+      "temp": 29.43,
       "precip": 0.0,
       "wind": 8.97
      },
@@ -7876,7 +7876,7 @@
       "wind": 6.47
      },
      "Average": {
-      "temp": 30.52,
+      "temp": 29.93,
       "precip": 0.07,
       "wind": 7.69
      }
@@ -7891,7 +7891,7 @@
       "wind": 9.1
      },
      "ECMWF": {
-      "temp": 30.5,
+      "temp": 29.2,
       "precip": 0.0,
       "wind": 9.57
      },
@@ -7901,7 +7901,7 @@
       "wind": 8.43
      },
      "Average": {
-      "temp": 29.83,
+      "temp": 29.4,
       "precip": 0.0,
       "wind": 9.03
      }
@@ -7916,7 +7916,7 @@
       "wind": 8.73
      },
      "ECMWF": {
-      "temp": 28.9,
+      "temp": 28.1,
       "precip": 0.0,
       "wind": 10.53
      },
@@ -7926,7 +7926,7 @@
       "wind": 7.6
      },
      "Average": {
-      "temp": 28.34,
+      "temp": 28.08,
       "precip": 0.0,
       "wind": 8.95
      }
@@ -7941,7 +7941,7 @@
       "wind": 8.8
      },
      "ECMWF": {
-      "temp": 28.4,
+      "temp": 27.83,
       "precip": 0.3,
       "wind": 8.87
      },
@@ -7951,7 +7951,7 @@
       "wind": 6.23
      },
      "Average": {
-      "temp": 28.07,
+      "temp": 27.88,
       "precip": 0.1,
       "wind": 7.97
      }
@@ -7966,7 +7966,7 @@
       "wind": 7.67
      },
      "ECMWF": {
-      "temp": 26.13,
+      "temp": 27.47,
       "precip": 0.3,
       "wind": 6.13
      },
@@ -7976,7 +7976,7 @@
       "wind": 5.07
      },
      "Average": {
-      "temp": 27.09,
+      "temp": 27.54,
       "precip": 0.3,
       "wind": 6.29
      }
@@ -7991,7 +7991,7 @@
       "wind": 6.43
      },
      "ECMWF": {
-      "temp": 25.2,
+      "temp": 26.57,
       "precip": 0.6,
       "wind": 6.1
      },
@@ -8001,7 +8001,7 @@
       "wind": 4.43
      },
      "Average": {
-      "temp": 26.21,
+      "temp": 26.67,
       "precip": 0.67,
       "wind": 5.65
      }
@@ -8016,7 +8016,7 @@
       "wind": 6.5
      },
      "ECMWF": {
-      "temp": 25.47,
+      "temp": 26.87,
       "precip": 0.7,
       "wind": 5.67
      },
@@ -8026,7 +8026,7 @@
       "wind": 4.87
      },
      "Average": {
-      "temp": 26.52,
+      "temp": 26.99,
       "precip": 0.6,
       "wind": 5.68
      }
@@ -8041,7 +8041,7 @@
       "wind": 7.63
      },
      "ECMWF": {
-      "temp": 29.3,
+      "temp": 29.47,
       "precip": 0.6,
       "wind": 7.6
      },
@@ -8051,7 +8051,7 @@
       "wind": 6.33
      },
      "Average": {
-      "temp": 29.38,
+      "temp": 29.43,
       "precip": 0.5,
       "wind": 7.19
      }
@@ -8066,7 +8066,7 @@
       "wind": 7.8
      },
      "ECMWF": {
-      "temp": 30.73,
+      "temp": 30.8,
       "precip": 0.1,
       "wind": 9.77
      },
@@ -8076,7 +8076,7 @@
       "wind": 6.77
      },
      "Average": {
-      "temp": 30.62,
+      "temp": 30.64,
       "precip": 0.03,
       "wind": 8.11
      }
@@ -8091,7 +8091,7 @@
       "wind": 8.57
      },
      "ECMWF": {
-      "temp": 29.73,
+      "temp": 29.87,
       "precip": 0.0,
       "wind": 10.13
      },
@@ -8101,7 +8101,7 @@
       "wind": 8.37
      },
      "Average": {
-      "temp": 29.72,
+      "temp": 29.77,
       "precip": 0.0,
       "wind": 9.02
      }
@@ -8116,7 +8116,7 @@
       "wind": 9.2
      },
      "ECMWF": {
-      "temp": 28.43,
+      "temp": 28.5,
       "precip": 0.0,
       "wind": 10.3
      },
@@ -8126,7 +8126,7 @@
       "wind": 9.1
      },
      "Average": {
-      "temp": 28.19,
+      "temp": 28.21,
       "precip": 0.0,
       "wind": 9.53
      }
@@ -8141,7 +8141,7 @@
       "wind": 7.6
      },
      "ECMWF": {
-      "temp": 27.83,
+      "temp": 27.9,
       "precip": 0.3,
       "wind": 7.6
      },
@@ -8151,7 +8151,7 @@
       "wind": 7.83
      },
      "Average": {
-      "temp": 27.76,
+      "temp": 27.78,
       "precip": 0.1,
       "wind": 7.68
      }
@@ -8166,7 +8166,7 @@
       "wind": 6.7
      },
      "ECMWF": {
-      "temp": 27.1,
+      "temp": 27.2,
       "precip": 0.2,
       "wind": 5.33
      },
@@ -8176,7 +8176,7 @@
       "wind": 6.1
      },
      "Average": {
-      "temp": 27.23,
+      "temp": 27.27,
       "precip": 0.17,
       "wind": 6.04
      }
@@ -8191,7 +8191,7 @@
       "wind": 5.73
      },
      "ECMWF": {
-      "temp": 26.1,
+      "temp": 26.53,
       "precip": 0.0,
       "wind": 3.9
      },
@@ -8201,7 +8201,7 @@
       "wind": 4.73
      },
      "Average": {
-      "temp": 26.52,
+      "temp": 26.67,
       "precip": 0.1,
       "wind": 4.79
      }
@@ -8216,7 +8216,7 @@
       "wind": 6.37
      },
      "ECMWF": {
-      "temp": 27.23,
+      "temp": 27.6,
       "precip": 0.0,
       "wind": 4.1
      },
@@ -8226,7 +8226,7 @@
       "wind": 4.9
      },
      "Average": {
-      "temp": 27.26,
+      "temp": 27.38,
       "precip": 0.17,
       "wind": 5.12
      }
@@ -8241,7 +8241,7 @@
       "wind": 6.87
      },
      "ECMWF": {
-      "temp": 30.97,
+      "temp": 31.2,
       "precip": 0.0,
       "wind": 6.7
      },
@@ -8251,7 +8251,7 @@
       "wind": 7.3
      },
      "Average": {
-      "temp": 30.15,
+      "temp": 30.22,
       "precip": 0.07,
       "wind": 6.96
      }
@@ -8266,7 +8266,7 @@
       "wind": 8.23
      },
      "ECMWF": {
-      "temp": 31.9,
+      "temp": 31.97,
       "precip": 0.0,
       "wind": 8.43
      },
@@ -8276,7 +8276,7 @@
       "wind": 8.47
      },
      "Average": {
-      "temp": 31.32,
+      "temp": 31.34,
       "precip": 0.0,
       "wind": 8.38
      }
@@ -8291,7 +8291,7 @@
       "wind": 8.57
      },
      "ECMWF": {
-      "temp": 30.4,
+      "temp": 30.2,
       "precip": 0.0,
       "wind": 9.17
      },
@@ -8301,7 +8301,7 @@
       "wind": 9.67
      },
      "Average": {
-      "temp": 30.08,
+      "temp": 30.01,
       "precip": 0.0,
       "wind": 9.14
      }
@@ -8316,7 +8316,7 @@
       "wind": 8.57
      },
      "ECMWF": {
-      "temp": 28.83,
+      "temp": 28.7,
       "precip": 0.0,
       "wind": 9.53
      },
@@ -8326,7 +8326,7 @@
       "wind": 10.57
      },
      "Average": {
-      "temp": 28.4,
+      "temp": 28.36,
       "precip": 0.0,
       "wind": 9.56
      }
