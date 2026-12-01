@@ -50,11 +50,10 @@ table.ov th,table.ov td{border-bottom:1px solid var(--line);padding:6px 8px;text
 table.ov th{font-size:12px;color:var(--muted);font-weight:600}
 .wrap{overflow-x:auto}
 .charts{margin:12px 0 4px}
-.mini{margin-bottom:2px}
-.lbl{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.lbl{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.lbl>span{display:inline-flex;align-items:center;gap:6px}
 .key{display:inline-block;width:14px;height:3px;border-radius:2px}
-.cv{position:relative;height:96px}
-.mini:last-child .cv{height:118px}
+.cv{position:relative;height:330px;margin-top:6px}
 footer{margin-top:28px;font-size:12.5px;color:var(--muted)}
 """
 
@@ -68,30 +67,34 @@ PARAMS = [  # forecast var, metric, better, label
 
 JS = r"""
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const COLOR = {wind: css('--c-wind'), temp: css('--c-temp'), precip: css('--c-rain')};
-const UNIT = {wind: 'kn', temp: '°C', precip: 'mm'};
+const VARS = [  // top to bottom
+  {v: 'wind', axis: 'yw', color: css('--c-wind'), unit: 'kn', label: 'Wind'},
+  {v: 'temp', axis: 'yt', color: css('--c-temp'), unit: '°C', label: 'Temp'},
+  {v: 'precip', axis: 'yr', color: css('--c-rain'), unit: 'mm', label: 'Rain'}];
 function draw(box) {
   if (box.dataset.done || typeof Chart === 'undefined') return;
   box.dataset.done = 1;
   const d = JSON.parse(box.dataset.s);
-  const canvases = [...box.querySelectorAll('canvas')];
-  canvases.forEach((cv, i) => {
-    const v = cv.dataset.var, last = i === canvases.length - 1;
-    new Chart(cv, {type: 'line',
-      data: {labels: d.t, datasets: [{data: d[v], borderColor: COLOR[v], backgroundColor: COLOR[v],
-        borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: 0.25}]},
-      options: {responsive: true, maintainAspectRatio: false, animation: false,
-        interaction: {mode: 'index', intersect: false},
-        plugins: {legend: {display: false},
-          tooltip: {displayColors: false, callbacks: {label: c => `${c.parsed.y.toFixed(1)} ${UNIT[v]}`}}},
-        scales: {x: {grid: {drawTicks: false,  // strong line at each midnight, faint line at noon
-                   color: c => d.hr[c.index] === 0 ? css('--muted') : d.hr[c.index] === 12 ? css('--line') : 'transparent'},
-                 ticks: {display: last, autoSkip: false, maxRotation: 0, color: css('--muted'), padding: 6,
-                   callback: (val, i) => d.hr[i] === 0 ? d.dn[i] : d.hr[i] === 12 ? '12h' : ''}},
-                 y: {beginAtZero: v !== 'temp', suggestedMax: v === 'precip' ? 1 : undefined,
-                     grid: {color: css('--line')}, ticks: {color: css('--muted'), maxTicksLimit: 4},
-                     afterFit: axis => { axis.width = 36; }}}}});  // same width in all 3 charts so day lines align
-  });
+  // one chart, three stacked panels sharing one time axis, so the day lines line up exactly
+  const y = (o, extra) => Object.assign({stack: 'p', stackWeight: 1, offset: true, position: 'left',
+    title: {display: true, text: o.unit, color: css('--muted')},
+    grid: {color: css('--line')}, ticks: {color: css('--muted'), maxTicksLimit: 4},
+    afterFit: axis => { axis.width = 44; }}, extra);
+  new Chart(box.querySelector('canvas'), {type: 'line',
+    data: {labels: d.t, datasets: VARS.map(o => ({label: o.label, data: d[o.v], yAxisID: o.axis,
+      borderColor: o.color, backgroundColor: o.color, borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: 0.25}))},
+    options: {responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: {mode: 'index', intersect: false},
+      plugins: {legend: {display: false},
+        tooltip: {callbacks: {label: c => ` ${c.dataset.label}: ${c.parsed.y.toFixed(1)} ${VARS[c.datasetIndex].unit}`}}},
+      scales: {
+        x: {grid: {drawTicks: false,  // strong line at each midnight, faint line at noon
+              color: c => d.hr[c.index] === 0 ? css('--muted') : d.hr[c.index] === 12 ? css('--line') : 'transparent'},
+            ticks: {autoSkip: false, maxRotation: 0, color: css('--muted'), padding: 6,
+              callback: (val, i) => d.hr[i] === 0 ? d.dn[i] : d.hr[i] === 12 ? '12h' : ''}},
+        yr: y(VARS[2], {beginAtZero: true, suggestedMax: 1}),
+        yt: y(VARS[1], {}),
+        yw: y(VARS[0], {beginAtZero: true})}}});
 }
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { draw(e.target); io.unobserve(e.target); } }), {rootMargin: '300px'}) : null;
@@ -166,13 +169,13 @@ def spot_card(i, spot, up, stats):
                 "wind": [round(v["wind"], 1) for _, v in series],
                 "temp": [round(v["temp"], 1) for _, v in series],
                 "precip": [round(v["precip"], 1) for _, v in series]}
-        minis = "".join(
-            f"<div class='mini'><div class='lbl'><span class='key' style='background:var(--c-{c})'></span>{t} "
-            f"<span>({best[v][0]})</span></div><div class='cv'><canvas data-var='{v}'></canvas></div></div>"
+        keys = "".join(
+            f"<span><span class='key' style='background:var(--c-{c})'></span>{t} ({best[v][0]})</span>"
             for v, c, t in (("wind", "wind", "Wind, kn"), ("temp", "temp", "Temperature, °C"),
                             ("precip", "rain", "Rain, mm per 3 h")))
         html.append(f"<div class='charts' data-s='{escape(json.dumps(data), quote=True)}'>"
-                    f"<h3 class='muted small' style='margin:0 0 4px'>Next 3 days</h3>{minis}</div>")
+                    f"<h3 class='muted small' style='margin:0 0 4px'>Next 3 days</h3><div class='lbl'>{keys}</div>"
+                    "<div class='cv'><canvas></canvas></div></div>")
     for day in sorted(days)[:4]:
         html.append(f"<div class='day'><h3>{day:%A %d.%m.}</h3><div class='row'>")
         for hour in range(0, 24, 3):
