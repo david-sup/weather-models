@@ -4,31 +4,6 @@
   "utc_offset": -14400,
   "rows": [
    {
-    "time": "2026-12-01T12:00",
-    "models": {
-     "GFS": {
-      "temp": 30.3,
-      "precip": 0.0,
-      "wind": 12.07
-     },
-     "ECMWF": {
-      "temp": 29.33,
-      "precip": 0.5,
-      "wind": 9.13
-     },
-     "ICON": {
-      "temp": 29.87,
-      "precip": 0.0,
-      "wind": 10.73
-     },
-     "Average": {
-      "temp": 29.83,
-      "precip": 0.17,
-      "wind": 10.64
-     }
-    }
-   },
-   {
     "time": "2026-12-01T15:00",
     "models": {
      "GFS": {
