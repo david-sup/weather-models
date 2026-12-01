@@ -1,4 +1,5 @@
 """Main page (docs/index.html): for each spot, the forecast of the model that has been most accurate there."""
+import json
 from collections import defaultdict
 from datetime import datetime, timezone
 from html import escape
@@ -10,9 +11,11 @@ WIND_BINS = [(30, "w5"), (25, "w4"), (20, "w3"), (15, "w2"), (10, "w1")]  # knot
 
 CSS = """
 :root{--bg:#fafaf9;--fg:#1c1917;--muted:#6b6560;--line:#e7e5e4;--card:#fff;
---w1:#cde2fb;--w2:#9ec5f4;--w3:#6da7ec;--w4:#2a78d6;--w5:#184f95}
+--w1:#cde2fb;--w2:#9ec5f4;--w3:#6da7ec;--w4:#2a78d6;--w5:#184f95;
+--c-wind:#2a78d6;--c-temp:#eb6834;--c-rain:#1baf7a}
 @media (prefers-color-scheme:dark){:root{--bg:#1c1917;--fg:#f5f5f4;--muted:#a8a29e;--line:#3a3532;--card:#262220;
---w1:#1f3a5c;--w2:#245089;--w3:#2a69b8;--w4:#3987e5;--w5:#86b6ef}}
+--w1:#1f3a5c;--w2:#245089;--w3:#2a69b8;--w4:#3987e5;--w5:#86b6ef;
+--c-wind:#3987e5;--c-temp:#d95926;--c-rain:#199e70}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 -apple-system,system-ui,sans-serif}
 main{max-width:760px;margin:0 auto;padding:20px 16px 40px}
@@ -46,6 +49,12 @@ table.ov{border-collapse:collapse;width:100%;background:var(--card);font-size:13
 table.ov th,table.ov td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}
 table.ov th{font-size:12px;color:var(--muted);font-weight:600}
 .wrap{overflow-x:auto}
+.charts{margin:12px 0 4px}
+.mini{margin-bottom:2px}
+.lbl{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.key{display:inline-block;width:14px;height:3px;border-radius:2px}
+.cv{position:relative;height:96px}
+.mini:last-child .cv{height:118px}
 footer{margin-top:28px;font-size:12.5px;color:var(--muted)}
 """
 
@@ -55,6 +64,35 @@ PARAMS = [  # forecast var, metric, better, label
     ("temp", "temp_mae", "min", "Temperature"),
     ("precip", "rain_acc", "max", "Rain"),
 ]
+
+
+JS = r"""
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const COLOR = {wind: css('--c-wind'), temp: css('--c-temp'), precip: css('--c-rain')};
+const UNIT = {wind: 'kn', temp: '°C', precip: 'mm'};
+function draw(box) {
+  if (box.dataset.done || typeof Chart === 'undefined') return;
+  box.dataset.done = 1;
+  const d = JSON.parse(box.dataset.s);
+  const canvases = [...box.querySelectorAll('canvas')];
+  canvases.forEach((cv, i) => {
+    const v = cv.dataset.var, last = i === canvases.length - 1;
+    new Chart(cv, {type: 'line',
+      data: {labels: d.t, datasets: [{data: d[v], borderColor: COLOR[v], backgroundColor: COLOR[v],
+        borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: 0.25}]},
+      options: {responsive: true, maintainAspectRatio: false, animation: false,
+        interaction: {mode: 'index', intersect: false},
+        plugins: {legend: {display: false},
+          tooltip: {displayColors: false, callbacks: {label: c => `${c.parsed.y.toFixed(1)} ${UNIT[v]}`}}},
+        scales: {x: {display: last, grid: {display: false}, ticks: {color: css('--muted'), maxTicksLimit: 7, maxRotation: 0}},
+                 y: {beginAtZero: v !== 'temp', suggestedMax: v === 'precip' ? 1 : undefined,
+                     grid: {color: css('--line')}, ticks: {color: css('--muted'), maxTicksLimit: 4}}}}});
+  });
+}
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { draw(e.target); io.unobserve(e.target); } }), {rootMargin: '300px'}) : null;
+document.querySelectorAll('.charts').forEach(b => io ? io.observe(b) : draw(b));
+"""
 
 
 def best_per_param(stats, spot, far=False):
@@ -115,6 +153,20 @@ def spot_card(i, spot, up, stats):
         if all(best[var][0] in ms for var in best):
             dt = datetime.strptime(r["time"], "%Y-%m-%dT%H:%M")
             days[dt.date()][dt.hour] = {var: ms[best[var][0]][var] for var in best}
+    series = [(datetime.combine(d, datetime.min.time()).replace(hour=h), days[d][h])
+              for d in sorted(days) for h in sorted(days[d])][:24]  # next 3 days = 24 three-hour blocks
+    if series:
+        data = {"t": [f"{dt:%a %H}h" for dt, _ in series],
+                "wind": [round(v["wind"], 1) for _, v in series],
+                "temp": [round(v["temp"], 1) for _, v in series],
+                "precip": [round(v["precip"], 1) for _, v in series]}
+        minis = "".join(
+            f"<div class='mini'><div class='lbl'><span class='key' style='background:var(--c-{c})'></span>{t} "
+            f"<span>({best[v][0]})</span></div><div class='cv'><canvas data-var='{v}'></canvas></div></div>"
+            for v, c, t in (("wind", "wind", "Wind, kn"), ("temp", "temp", "Temperature, °C"),
+                            ("precip", "rain", "Rain, mm per 3 h")))
+        html.append(f"<div class='charts' data-s='{escape(json.dumps(data), quote=True)}'>"
+                    f"<h3 class='muted small' style='margin:0 0 4px'>Next 3 days</h3>{minis}</div>")
     for day in sorted(days)[:4]:
         html.append(f"<div class='day'><h3>{day:%A %d.%m.}</h3><div class='row'>")
         for hour in range(0, 24, 3):
@@ -164,7 +216,8 @@ def render(spots, upcoming, stats):
     return (
         "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
         "<meta name='viewport' content='width=device-width,initial-scale=1'>"
-        f"<title>Spot Forecast</title><style>{CSS}</style></head><body><main>"
+        f"<title>Spot Forecast</title><style>{CSS}</style>"
+        "<script src='https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js'></script></head><body><main>"
         "<h1>Spot Forecast</h1>"
         "<p class='muted small'>For each spot, wind, temperature and rain each come from the weather model that has been "
         "the most accurate for that parameter there so far, checked every day against measured data. Wind is the mean 10 m wind per 3-hour block "
@@ -174,4 +227,4 @@ def render(spots, upcoming, stats):
         f"{overview(spots, stats)}<nav>{nav}</nav>{legend}{cards}"
         "<footer>Forecast data: Open-Meteo (GFS, ECMWF IFS, DWD ICON). Measured data used to rank the models: "
         "see the <a href='accuracy.html'>accuracy page</a>. The ranking updates daily as new data comes in.</footer>"
-        "</main></body></html>")
+        f"</main><script>{JS}</script></body></html>")
