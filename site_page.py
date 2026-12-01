@@ -57,9 +57,12 @@ PARAMS = [  # forecast var, metric, better, label
 ]
 
 
-def best_per_param(stats, spot):
+def best_per_param(stats, spot, far=False):
     """For each parameter separately: the candidate with the best metric averaged over the ~24/48/72 h leads.
-    Returns {var: (model, metric at ~24 h ahead)}; falls back to the Average when there is no verified data."""
+    Returns {var: (model, metric at ~24 h ahead)}; falls back to the Average when there is no verified data.
+    far=True (station too far away to judge the models): always the Average."""
+    if far:
+        return {var: (AVG, (stats.get((spot, 1, AVG)) or {}).get(key)) for var, key, _, _ in PARAMS}
     out = {}
     for var, key, better, _ in PARAMS:
         vals = defaultdict(list)
@@ -91,15 +94,20 @@ def wind_class(kn):
 
 
 def spot_card(i, spot, up, stats):
-    best = best_per_param(stats, spot["name"])
+    far = spot.get("far")
+    best = best_per_param(stats, spot["name"], far)
     off = up.get("utc_offset", 0) / 3600
     tz = f"UTC{off:+g}" if off else "UTC"
     src = " · ".join(f"{label}: <b>{best[var][0]}</b> <span class='muted'>({describe(var, best[var][1])})</span>"
                      for var, _, _, label in PARAMS)
     html = [f"<section class='spot' id='s{i}'><h2>{escape(spot['name'])}</h2>",
             f"<p class='model small'>{src}</p>",
-            "<p class='muted small' style='margin:0'>Each value comes from the model that has been most accurate here "
-            f"for that parameter. In brackets: its typical error ~24 h ahead. Times: local ({tz}).</p>",
+            (f"<p class='muted small' style='margin:0'>The measuring station is {spot['station_km']:.0f} km away, too far "
+             "to tell which model fits this spot best. All values are the plain Average of GFS, ECMWF and ICON, "
+             "without wind correction. In brackets: the Average's error against that station ~24 h ahead "
+             f"(indicative only). Times: local ({tz}).</p>" if far else
+             "<p class='muted small' style='margin:0'>Each value comes from the model that has been most accurate here "
+             f"for that parameter. In brackets: its typical error ~24 h ahead. Times: local ({tz}).</p>"),
             f"<p class='muted small' style='margin:2px 0 0'>Checked against: {escape(' + '.join(spot.get('active_labels', [])))}</p>"]
     days = defaultdict(dict)
     for r in up.get("rows", []):
@@ -132,14 +140,18 @@ def overview(spots, stats):
     head = "".join(f"<th>{label}</th>" for _, _, _, label in PARAMS)
     rows = []
     for i, s in enumerate(spots):
-        best = best_per_param(stats, s["name"])
-        cells = "".join(f"<td><b>{best[var][0]}</b> <span class='muted small'>{describe(var, best[var][1])}</span></td>"
+        best = best_per_param(stats, s["name"], s.get("far"))
+        km = s.get("station_km")
+        station = (f"<td class='muted small'>{km:.1f} km{' &rarr; Average' if s.get('far') else ''}</td>"
+                   if km is not None else "<td>–</td>")
+        cells = station + "".join(f"<td><b>{best[var][0]}</b> <span class='muted small'>{describe(var, best[var][1])}</span></td>"
                         for var, _, _, _ in PARAMS)
         rows.append(f"<tr><td><a href='#s{i}'>{escape(s['name'].split(' (')[0])}</a></td>{cells}</tr>")
     return ("<h2 style='font-size:16px;margin:18px 0 6px'>Most reliable model per spot and parameter</h2>"
-            f"<div class='wrap'><table class='ov'><tr><th>Spot</th>{head}</tr>{''.join(rows)}</table></div>"
+            f"<div class='wrap'><table class='ov'><tr><th>Spot</th><th>Station</th>{head}</tr>{''.join(rows)}</table></div>"
             "<p class='muted small' style='margin:4px 0 0'>Chosen by the lowest average error (rain: highest hit rate) "
-            "over forecasts made ~24, 48 and 72 h ahead. Shown error is for ~24 h ahead.</p>")
+            "over forecasts made ~24, 48 and 72 h ahead. Shown error is for ~24 h ahead. Where the measuring station "
+            "is more than 8 km from the spot, the plain Average of the three models is shown instead.</p>")
 
 
 def render(spots, upcoming, stats):

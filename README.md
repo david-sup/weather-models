@@ -15,6 +15,9 @@ measured data. For each spot and parameter (wind, temperature, rain) the site sh
 - `metar`: airport METAR via the Iowa Environmental Mesonet archive.
 
 Parsers: `obs_sources.py`. When a spot has two sources, each value comes from the first source that has it.
+Each source has its station coordinates (`lat`, `lon`). If the active station is more than 8 km from the spot
+(`MAX_STATION_KM` in `weather.py`), the site shows the plain Average of the three models there, without wind
+correction. `treat_as_near: true` exempts a source from that rule (Barbate, 8.8 km).
 
 ## Data files
 - `data/forecasts.csv`: spot, 3 h block start (UTC), lead day 1–3, model, temp °C, precip mm, wind kn

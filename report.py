@@ -256,8 +256,14 @@ def correction_table(spots, stats, stats_raw):
     """Wind MAE (~24 h ahead) before and after the bias correction, per spot and model."""
     head = "".join(f"<th>{m}</th>" for m in MODEL_ORDER)
     rows = []
+    far = {s["name"]: s.get("station_km") for s in spots if s.get("far")}
     for name in [s["name"] for s in spots] + ["All spots"]:
         cells = []
+        if name in far:
+            label = escape(name.split(" (")[0])
+            rows.append(f"<tr><td>{label}</td><td colspan='{len(MODEL_ORDER)}' class='muted'>off: station "
+                        f"{far[name]:.0f} km away (more than 8 km)</td></tr>")
+            continue
         for m in MODEL_ORDER:
             raw, cor = stats_raw.get((name, 1, m)), stats.get((name, 1, m))
             if not raw or not cor or raw["wind_mae"] is None:
@@ -270,7 +276,8 @@ def correction_table(spots, stats, stats_raw):
             "before &rarr; after correction. For each spot and model, the wind forecast is corrected with a straight "
             "line (measured = a + b &times; forecast) fitted on the previous 60 days of that spot's data. Each past "
             "forecast was corrected only with data available at the time it was made, so these numbers are what "
-            "the correction really achieves. All other numbers on this page use the corrected wind.</p>"
+            "the correction really achieves. All other numbers on this page use the corrected wind. Spots whose "
+            "station is more than 8 km away are not corrected.</p>"
             f"<div class='wrap'><table><tr><th>Spot</th>{head}</tr>{''.join(rows)}</table></div>")
 
 

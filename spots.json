@@ -1,26 +1,26 @@
 [
   {"name": "Cabarete (DO)", "lat": 19.7498, "lon": -70.4083, "obs": [
-    {"type": "metar", "id": "MDPP", "label": "Puerto Plata airport METAR (15 km)"},
-    {"type": "synop", "id": "78458", "label": "Puerto Plata SYNOP (15 km, fills night hours)"}]},
+    {"type": "metar", "id": "MDPP", "lat": 19.75, "lon": -70.55, "label": "Puerto Plata airport METAR"},
+    {"type": "synop", "id": "78458", "lat": 19.754, "lon": -70.563, "label": "Puerto Plata SYNOP (fills night hours)"}]},
   {"name": "Dolní Branná (CZ)", "lat": 50.5932, "lon": 15.5938, "obs": [
-    {"type": "chmi", "id": "0-203-0-11637", "label": "CHMI Vrchlabí (5 km)"}]},
+    {"type": "chmi", "id": "0-203-0-11637", "lat": 50.6228, "lon": 15.6464, "label": "CHMI Vrchlabí"}]},
   {"name": "Lety u Dobříše (CZ)", "lat": 49.921, "lon": 14.2552, "obs": [
-    {"type": "chmi", "id": "0-203-0-11521", "label": "CHMI Dobřichovice (2 km)"}]},
+    {"type": "chmi", "id": "0-203-0-11521", "lat": 49.9335, "lon": 14.2759, "label": "CHMI Dobřichovice"}]},
   {"name": "Medvědín, Špindlerův Mlýn (CZ)", "lat": 50.7417, "lon": 15.5819, "obs": [
-    {"type": "chmi", "id": "0-203-0-11640", "label": "CHMI Labská bouda (4 km, 1320 m)"}]},
+    {"type": "chmi", "id": "0-203-0-11640", "lat": 50.7699, "lon": 15.5449, "label": "CHMI Labská bouda, 1320 m"}]},
   {"name": "Praha, Ostrovní (CZ)", "lat": 50.0805, "lon": 14.4161, "obs": [
-    {"type": "chmi", "id": "0-20000-0-11519", "label": "CHMI Praha-Karlov (1.5 km)"}]},
+    {"type": "chmi", "id": "0-20000-0-11519", "lat": 50.0692, "lon": 14.4278, "label": "CHMI Praha-Karlov"}]},
   {"name": "Cumbuco (BR)", "lat": -3.63, "lon": -38.72, "obs": [
-    {"type": "metar", "id": "SBFZ", "label": "Fortaleza airport METAR (26 km)"},
-    {"type": "synop", "id": "82398", "label": "Fortaleza SYNOP (26 km)"}]},
+    {"type": "metar", "id": "SBFZ", "lat": -3.7763, "lon": -38.5326, "label": "Fortaleza airport METAR"},
+    {"type": "synop", "id": "82398", "lat": -3.783, "lon": -38.533, "label": "Fortaleza SYNOP"}]},
   {"name": "Tarifa (ES)", "lat": 36.0139, "lon": -5.607, "obs": [
-    {"type": "synop", "id": "08458", "label": "AEMET Tarifa station, SYNOP 08458 (0.9 km)"}]},
+    {"type": "synop", "id": "08458", "lat": 36.014, "lon": -5.599, "label": "AEMET Tarifa station, SYNOP 08458"}]},
   {"name": "Caños de Meca (ES)", "lat": 36.1858, "lon": -6.0076, "obs": [
-    {"type": "aemet", "id": "5996B", "min_days": 30, "label": "AEMET Barbate (9 km)"},
-    {"type": "metar", "id": "LERT", "label": "Rota airport METAR (59 km)"}]},
+    {"type": "aemet", "id": "5996B", "lat": 36.1847, "lon": -5.9094, "min_days": 30, "treat_as_near": true, "label": "AEMET Barbate"},
+    {"type": "metar", "id": "LERT", "lat": 36.6452, "lon": -6.3495, "label": "Rota airport METAR"}]},
   {"name": "Le Morne (MU)", "lat": -20.4449, "lon": 57.3262, "obs": [
-    {"type": "synop", "id": "61990", "label": "Plaisance SYNOP (36 km)"}]},
+    {"type": "synop", "id": "61990", "lat": -20.434, "lon": 57.683, "label": "Plaisance SYNOP"}]},
   {"name": "Kiwengwa (Zanzibar, TZ)", "lat": -5.9896, "lon": 39.3768, "obs": [
-    {"type": "metar", "id": "HTZA", "label": "Zanzibar airport METAR (31 km)"},
-    {"type": "synop", "id": "63870", "label": "Zanzibar SYNOP (31 km)"}]}
+    {"type": "metar", "id": "HTZA", "lat": -6.222, "lon": 39.2249, "label": "Zanzibar airport METAR"},
+    {"type": "synop", "id": "63870", "lat": -6.217, "lon": 39.217, "label": "Zanzibar SYNOP"}]}
 ]

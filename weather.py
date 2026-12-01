@@ -8,6 +8,7 @@ Usage:
 import argparse
 import csv
 import json
+import math
 import os
 import time
 import urllib.parse
@@ -30,6 +31,7 @@ RAIN_THRESHOLD_MM = 0.2  # forecast block counts as "rain" at or above this 3h s
 WIND_WINDOW_DAYS = 60  # wind correction is fitted on the previous 60 days ...
 WIND_MIN_BLOCKS = 100  # ... and only used when at least this many forecast/measurement pairs exist
 MIN_DAYS_BLOCKS = 6  # a source with "min_days" needs >= min_days * this many blocks before it is used
+MAX_STATION_KM = 8  # farther than this, the station cannot judge the models at the spot: show the plain Average
 
 FC_FIELDS = ["spot", "time", "lead", "model", "temp", "precip", "wind"]
 OBS_FIELDS = ["spot", "source", "time", "temp", "wind", "rain", "precip"]
@@ -212,11 +214,18 @@ def score(forecasts, observations):
             for k, a in acc.items()}
 
 
-def wind_correction(forecasts, observations, today):
+def distance_km(lat1, lon1, lat2, lon2):
+    p = math.pi / 180
+    a = math.sin((lat2 - lat1) * p / 2) ** 2 + math.cos(lat1 * p) * math.cos(lat2 * p) * math.sin((lon2 - lon1) * p / 2) ** 2
+    return 6371 * 2 * math.asin(math.sqrt(a))
+
+
+def wind_correction(forecasts, observations, today, skip_spots=()):
     """Per spot and model, fits measured = a + b * forecast (least squares) on the previous WIND_WINDOW_DAYS.
     Each past forecast is corrected only with data that existed when it was issued (valid date - lead days),
     so the scores of corrected forecasts are honest. Returns (corrected forecasts, current {(spot, model): (a, b)})."""
-    obs = {(o["spot"], o["time"]): o["wind"] for o in observations if o["wind"] is not None}
+    obs = {(o["spot"], o["time"]): o["wind"] for o in observations
+           if o["wind"] is not None and o["spot"] not in skip_spots}
     daily = defaultdict(lambda: defaultdict(lambda: [0.0] * 5))  # (spot, model) -> valid date -> n, Sx, Sy, Sxx, Sxy
     for f in forecasts:
         y = obs.get((f["spot"], f["time"]))
@@ -298,10 +307,15 @@ def main():
     forecasts = read_csv(os.path.join(DATA, "forecasts.csv"))
     raw_obs = read_csv(os.path.join(DATA, "observations.csv"))
     for spot in spots:
-        spot["active_labels"] = [src["label"] for src in active_sources(spot, raw_obs)]
+        active = active_sources(spot, raw_obs)
+        dist = [distance_km(spot["lat"], spot["lon"], src["lat"], src["lon"]) for src in active]
+        spot["active_labels"] = [f"{src['label']}, {d:.1f} km" for src, d in zip(active, dist)]
+        spot["station_km"] = dist[0] if dist else None
+        spot["far"] = not active or (dist[0] > MAX_STATION_KM and not active[0].get("treat_as_near"))
     observations = merge_observations(spots, raw_obs)
     stats_raw = score(forecasts, observations)
-    forecasts, coefs = wind_correction(forecasts, observations, today)
+    far = {s["name"] for s in spots if s["far"]}
+    forecasts, coefs = wind_correction(forecasts, observations, today, skip_spots=far)
     stats = score(forecasts, observations)
     upcoming = correct_upcoming(upcoming, coefs)
     with open(os.path.join(DATA, "wind_correction.json"), "w") as f:
