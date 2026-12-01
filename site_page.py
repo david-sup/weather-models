@@ -84,7 +84,10 @@ function draw(box) {
         interaction: {mode: 'index', intersect: false},
         plugins: {legend: {display: false},
           tooltip: {displayColors: false, callbacks: {label: c => `${c.parsed.y.toFixed(1)} ${UNIT[v]}`}}},
-        scales: {x: {display: last, grid: {display: false}, ticks: {color: css('--muted'), maxTicksLimit: 7, maxRotation: 0}},
+        scales: {x: {grid: {drawTicks: false,  // strong line at each midnight, faint line at noon
+                   color: c => d.hr[c.index] === 0 ? css('--muted') : d.hr[c.index] === 12 ? css('--line') : 'transparent'},
+                 ticks: {display: last, autoSkip: false, maxRotation: 0, color: css('--muted'), padding: 6,
+                   callback: (val, i) => d.hr[i] === 0 ? d.dn[i] : d.hr[i] === 12 ? '12h' : ''}},
                  y: {beginAtZero: v !== 'temp', suggestedMax: v === 'precip' ? 1 : undefined,
                      grid: {color: css('--line')}, ticks: {color: css('--muted'), maxTicksLimit: 4}}}}});
   });
@@ -157,6 +160,8 @@ def spot_card(i, spot, up, stats):
               for d in sorted(days) for h in sorted(days[d])][:24]  # next 3 days = 24 three-hour blocks
     if series:
         data = {"t": [f"{dt:%a %H}h" for dt, _ in series],
+                "hr": [dt.hour for dt, _ in series],
+                "dn": [f"{dt:%a %d.%m.}" for dt, _ in series],
                 "wind": [round(v["wind"], 1) for _, v in series],
                 "temp": [round(v["temp"], 1) for _, v in series],
                 "precip": [round(v["precip"], 1) for _, v in series]}
