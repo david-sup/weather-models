@@ -1,162 +1,162 @@
 {
  "Cabarete (DO) | Average": {
-  "a": -3.165,
-  "b": 1.122
+  "a": -3.153,
+  "b": 1.123
  },
  "Cabarete (DO) | ECMWF": {
-  "a": -2.263,
-  "b": 0.976
+  "a": -2.236,
+  "b": 0.972
  },
  "Cabarete (DO) | GFS": {
-  "a": -2.353,
-  "b": 0.893
+  "a": -2.372,
+  "b": 0.902
  },
  "Cabarete (DO) | ICON": {
-  "a": -2.344,
-  "b": 1.016
+  "a": -2.327,
+  "b": 1.015
  },
  "Ca\u00f1os de Meca (ES) | Average": {
-  "a": 2.815,
-  "b": 0.557
+  "a": 2.669,
+  "b": 0.586
  },
  "Ca\u00f1os de Meca (ES) | ECMWF": {
-  "a": 2.566,
-  "b": 0.639
+  "a": 2.494,
+  "b": 0.656
  },
  "Ca\u00f1os de Meca (ES) | GFS": {
-  "a": 3.239,
-  "b": 0.399
+  "a": 3.142,
+  "b": 0.414
  },
  "Ca\u00f1os de Meca (ES) | ICON": {
-  "a": 4.024,
-  "b": 0.476
+  "a": 3.835,
+  "b": 0.523
  },
  "Cumbuco (BR) | Average": {
-  "a": -6.496,
-  "b": 1.682
+  "a": -6.58,
+  "b": 1.688
  },
  "Cumbuco (BR) | ECMWF": {
-  "a": -7.083,
-  "b": 1.633
+  "a": -7.262,
+  "b": 1.645
  },
  "Cumbuco (BR) | GFS": {
-  "a": -4.891,
-  "b": 1.652
+  "a": -5.031,
+  "b": 1.664
  },
  "Cumbuco (BR) | ICON": {
-  "a": -2.721,
-  "b": 1.321
+  "a": -2.751,
+  "b": 1.323
  },
  "Doln\u00ed Brann\u00e1 (CZ) | Average": {
-  "a": 2.093,
-  "b": 0.581
+  "a": 2.024,
+  "b": 0.588
  },
  "Doln\u00ed Brann\u00e1 (CZ) | ECMWF": {
-  "a": 2.49,
-  "b": 0.459
+  "a": 2.426,
+  "b": 0.465
  },
  "Doln\u00ed Brann\u00e1 (CZ) | GFS": {
-  "a": 2.472,
-  "b": 0.469
+  "a": 2.406,
+  "b": 0.475
  },
  "Doln\u00ed Brann\u00e1 (CZ) | ICON": {
-  "a": 2.295,
-  "b": 0.623
+  "a": 2.228,
+  "b": 0.631
  },
  "Kiwengwa (Zanzibar, TZ) | Average": {
-  "a": -1.417,
-  "b": 1.044
+  "a": -1.378,
+  "b": 1.035
  },
  "Kiwengwa (Zanzibar, TZ) | ECMWF": {
-  "a": -0.343,
-  "b": 0.826
+  "a": -0.317,
+  "b": 0.819
  },
  "Kiwengwa (Zanzibar, TZ) | GFS": {
-  "a": -1.633,
-  "b": 1.083
+  "a": -1.586,
+  "b": 1.072
  },
  "Kiwengwa (Zanzibar, TZ) | ICON": {
-  "a": -0.248,
-  "b": 0.914
+  "a": -0.224,
+  "b": 0.907
  },
  "Le Morne (MU) | Average": {
-  "a": 3.942,
-  "b": 0.64
+  "a": 4.03,
+  "b": 0.635
  },
  "Le Morne (MU) | ECMWF": {
-  "a": 6.315,
-  "b": 0.342
+  "a": 6.36,
+  "b": 0.341
  },
  "Le Morne (MU) | GFS": {
-  "a": 4.377,
-  "b": 0.724
+  "a": 4.379,
+  "b": 0.73
  },
  "Le Morne (MU) | ICON": {
-  "a": 3.176,
-  "b": 0.61
+  "a": 3.359,
+  "b": 0.596
  },
  "Lety u Dob\u0159\u00ed\u0161e (CZ) | Average": {
-  "a": -0.507,
-  "b": 0.759
+  "a": -0.502,
+  "b": 0.758
  },
  "Lety u Dob\u0159\u00ed\u0161e (CZ) | ECMWF": {
-  "a": -0.469,
-  "b": 0.774
+  "a": -0.48,
+  "b": 0.776
  },
  "Lety u Dob\u0159\u00ed\u0161e (CZ) | GFS": {
-  "a": -0.083,
-  "b": 0.559
+  "a": -0.07,
+  "b": 0.558
  },
  "Lety u Dob\u0159\u00ed\u0161e (CZ) | ICON": {
-  "a": -0.08,
-  "b": 0.815
+  "a": -0.068,
+  "b": 0.814
  },
  "Medv\u011bd\u00edn, \u0160pindler\u016fv Ml\u00fdn (CZ) | Average": {
-  "a": 2.408,
-  "b": 0.583
+  "a": 2.477,
+  "b": 0.569
  },
  "Medv\u011bd\u00edn, \u0160pindler\u016fv Ml\u00fdn (CZ) | ECMWF": {
-  "a": 2.668,
-  "b": 0.513
+  "a": 2.735,
+  "b": 0.501
  },
  "Medv\u011bd\u00edn, \u0160pindler\u016fv Ml\u00fdn (CZ) | GFS": {
-  "a": 3.217,
-  "b": 0.452
+  "a": 3.299,
+  "b": 0.437
  },
  "Medv\u011bd\u00edn, \u0160pindler\u016fv Ml\u00fdn (CZ) | ICON": {
-  "a": 2.271,
-  "b": 0.601
+  "a": 2.326,
+  "b": 0.59
  },
  "Praha, Ostrovn\u00ed (CZ) | Average": {
-  "a": 0.862,
-  "b": 0.892
+  "a": 0.919,
+  "b": 0.886
  },
  "Praha, Ostrovn\u00ed (CZ) | ECMWF": {
-  "a": 0.749,
-  "b": 0.946
+  "a": 0.808,
+  "b": 0.939
  },
  "Praha, Ostrovn\u00ed (CZ) | GFS": {
-  "a": 1.277,
-  "b": 0.714
+  "a": 1.333,
+  "b": 0.709
  },
  "Praha, Ostrovn\u00ed (CZ) | ICON": {
-  "a": 1.769,
-  "b": 0.79
+  "a": 1.824,
+  "b": 0.783
  },
  "Tarifa (ES) | Average": {
-  "a": 2.871,
-  "b": 1.133
+  "a": 2.925,
+  "b": 1.125
  },
  "Tarifa (ES) | ECMWF": {
-  "a": 2.919,
-  "b": 1.261
+  "a": 2.998,
+  "b": 1.248
  },
  "Tarifa (ES) | GFS": {
-  "a": 3.521,
-  "b": 0.824
+  "a": 3.556,
+  "b": 0.818
  },
  "Tarifa (ES) | ICON": {
-  "a": 4.499,
-  "b": 1.08
+  "a": 4.567,
+  "b": 1.072
  }
 }
