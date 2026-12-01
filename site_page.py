@@ -89,7 +89,8 @@ function draw(box) {
                  ticks: {display: last, autoSkip: false, maxRotation: 0, color: css('--muted'), padding: 6,
                    callback: (val, i) => d.hr[i] === 0 ? d.dn[i] : d.hr[i] === 12 ? '12h' : ''}},
                  y: {beginAtZero: v !== 'temp', suggestedMax: v === 'precip' ? 1 : undefined,
-                     grid: {color: css('--line')}, ticks: {color: css('--muted'), maxTicksLimit: 4}}}}});
+                     grid: {color: css('--line')}, ticks: {color: css('--muted'), maxTicksLimit: 4},
+                     afterFit: axis => { axis.width = 36; }}}}});  // same width in all 3 charts so day lines align
   });
 }
 const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
