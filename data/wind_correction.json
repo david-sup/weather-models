@@ -1,82 +1,82 @@
 {
  "Doln\u00ed Brann\u00e1 (CZ) | Average": {
-  "a": 1.82,
-  "b": 0.615
+  "a": 1.781,
+  "b": 0.621
  },
  "Doln\u00ed Brann\u00e1 (CZ) | ECMWF": {
-  "a": 2.227,
-  "b": 0.49
+  "a": 2.19,
+  "b": 0.495
  },
  "Doln\u00ed Brann\u00e1 (CZ) | GFS": {
-  "a": 2.189,
-  "b": 0.498
+  "a": 2.145,
+  "b": 0.503
  },
  "Doln\u00ed Brann\u00e1 (CZ) | ICON": {
-  "a": 2.075,
-  "b": 0.654
+  "a": 2.035,
+  "b": 0.66
  },
  "Lety u Dob\u0159\u00ed\u0161e (CZ) | Average": {
-  "a": -0.431,
-  "b": 0.751
+  "a": -0.412,
+  "b": 0.749
  },
  "Lety u Dob\u0159\u00ed\u0161e (CZ) | ECMWF": {
-  "a": -0.49,
-  "b": 0.778
+  "a": -0.471,
+  "b": 0.776
  },
  "Lety u Dob\u0159\u00ed\u0161e (CZ) | GFS": {
-  "a": 0.019,
-  "b": 0.55
+  "a": 0.034,
+  "b": 0.549
  },
  "Lety u Dob\u0159\u00ed\u0161e (CZ) | ICON": {
-  "a": 0.019,
+  "a": 0.025,
   "b": 0.805
  },
  "Medv\u011bd\u00edn, \u0160pindler\u016fv Ml\u00fdn (CZ) | Average": {
-  "a": 3.001,
-  "b": 0.489
+  "a": 2.981,
+  "b": 0.492
  },
  "Medv\u011bd\u00edn, \u0160pindler\u016fv Ml\u00fdn (CZ) | ECMWF": {
-  "a": 3.239,
-  "b": 0.429
+  "a": 3.222,
+  "b": 0.432
  },
  "Medv\u011bd\u00edn, \u0160pindler\u016fv Ml\u00fdn (CZ) | GFS": {
-  "a": 3.788,
-  "b": 0.36
+  "a": 3.754,
+  "b": 0.364
  },
  "Medv\u011bd\u00edn, \u0160pindler\u016fv Ml\u00fdn (CZ) | ICON": {
-  "a": 2.826,
-  "b": 0.516
+  "a": 2.808,
+  "b": 0.518
  },
  "Praha, Ostrovn\u00ed (CZ) | Average": {
-  "a": 1.029,
-  "b": 0.873
+  "a": 1.042,
+  "b": 0.871
  },
  "Praha, Ostrovn\u00ed (CZ) | ECMWF": {
-  "a": 0.834,
-  "b": 0.936
+  "a": 0.844,
+  "b": 0.935
  },
  "Praha, Ostrovn\u00ed (CZ) | GFS": {
-  "a": 1.428,
-  "b": 0.699
+  "a": 1.442,
+  "b": 0.698
  },
  "Praha, Ostrovn\u00ed (CZ) | ICON": {
-  "a": 1.965,
-  "b": 0.766
+  "a": 1.96,
+  "b": 0.767
  },
  "Tarifa (ES) | Average": {
-  "a": 3.044,
-  "b": 1.064
+  "a": 3.053,
+  "b": 1.062
  },
  "Tarifa (ES) | ECMWF": {
-  "a": 2.863,
-  "b": 1.245
+  "a": 2.871,
+  "b": 1.243
  },
  "Tarifa (ES) | GFS": {
-  "a": 3.577,
+  "a": 3.582,
   "b": 0.8
  },
  "Tarifa (ES) | ICON": {
-  "a": 4.797,
-  "b": 0.946
+  "a": 4.818,
+  "b": 0.941
  }
 }
