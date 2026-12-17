@@ -1,6 +1,6 @@
 {
  "Doln\u00ed Brann\u00e1 (CZ) | Average": {
-  "a": 1.514,
+  "a": 1.512,
   "b": 0.632
  },
  "Doln\u00ed Brann\u00e1 (CZ) | ECMWF": {
@@ -8,75 +8,75 @@
   "b": 0.52
  },
  "Doln\u00ed Brann\u00e1 (CZ) | GFS": {
-  "a": 1.926,
-  "b": 0.504
+  "a": 1.917,
+  "b": 0.505
  },
  "Doln\u00ed Brann\u00e1 (CZ) | ICON": {
-  "a": 1.803,
-  "b": 0.675
+  "a": 1.798,
+  "b": 0.676
  },
  "Lety u Dob\u0159\u00ed\u0161e (CZ) | Average": {
-  "a": -0.428,
-  "b": 0.825
+  "a": -0.439,
+  "b": 0.826
  },
  "Lety u Dob\u0159\u00ed\u0161e (CZ) | ECMWF": {
-  "a": -0.566,
-  "b": 0.866
+  "a": -0.577,
+  "b": 0.867
  },
  "Lety u Dob\u0159\u00ed\u0161e (CZ) | GFS": {
-  "a": 0.038,
-  "b": 0.618
+  "a": 0.025,
+  "b": 0.619
  },
  "Lety u Dob\u0159\u00ed\u0161e (CZ) | ICON": {
-  "a": 0.092,
-  "b": 0.887
+  "a": 0.08,
+  "b": 0.889
  },
  "Medv\u011bd\u00edn, \u0160pindler\u016fv Ml\u00fdn (CZ) | Average": {
-  "a": 3.157,
-  "b": 0.539
+  "a": 3.139,
+  "b": 0.54
  },
  "Medv\u011bd\u00edn, \u0160pindler\u016fv Ml\u00fdn (CZ) | ECMWF": {
-  "a": 3.501,
-  "b": 0.463
+  "a": 3.483,
+  "b": 0.464
  },
  "Medv\u011bd\u00edn, \u0160pindler\u016fv Ml\u00fdn (CZ) | GFS": {
-  "a": 4.004,
-  "b": 0.402
+  "a": 3.991,
+  "b": 0.401
  },
  "Medv\u011bd\u00edn, \u0160pindler\u016fv Ml\u00fdn (CZ) | ICON": {
-  "a": 2.957,
-  "b": 0.566
+  "a": 2.939,
+  "b": 0.567
  },
  "Praha, Ostrovn\u00ed (CZ) | Average": {
-  "a": 1.165,
+  "a": 1.163,
   "b": 0.886
  },
  "Praha, Ostrovn\u00ed (CZ) | ECMWF": {
-  "a": 0.911,
+  "a": 0.909,
   "b": 0.95
  },
  "Praha, Ostrovn\u00ed (CZ) | GFS": {
-  "a": 1.642,
+  "a": 1.637,
   "b": 0.703
  },
  "Praha, Ostrovn\u00ed (CZ) | ICON": {
-  "a": 2.052,
-  "b": 0.812
+  "a": 2.051,
+  "b": 0.813
  },
  "Tarifa (ES) | Average": {
-  "a": 3.63,
-  "b": 0.955
+  "a": 3.635,
+  "b": 0.951
  },
  "Tarifa (ES) | ECMWF": {
-  "a": 3.516,
-  "b": 1.138
+  "a": 3.509,
+  "b": 1.137
  },
  "Tarifa (ES) | GFS": {
-  "a": 4.411,
-  "b": 0.709
+  "a": 4.421,
+  "b": 0.705
  },
  "Tarifa (ES) | ICON": {
-  "a": 5.286,
-  "b": 0.777
+  "a": 5.304,
+  "b": 0.77
  }
 }
