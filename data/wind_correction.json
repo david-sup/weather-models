@@ -1,98 +1,98 @@
 {
  "Ca\u00f1os de Meca (ES) | Average": {
-  "a": 1.399,
-  "b": 0.727
+  "a": 1.402,
+  "b": 0.729
  },
  "Ca\u00f1os de Meca (ES) | ECMWF": {
-  "a": 1.127,
+  "a": 1.146,
   "b": 0.857
  },
  "Ca\u00f1os de Meca (ES) | GFS": {
-  "a": 2.54,
-  "b": 0.462
+  "a": 2.541,
+  "b": 0.464
  },
  "Ca\u00f1os de Meca (ES) | ICON": {
-  "a": 2.641,
-  "b": 0.671
+  "a": 2.639,
+  "b": 0.673
  },
  "Doln\u00ed Brann\u00e1 (CZ) | Average": {
-  "a": 1.643,
+  "a": 1.639,
   "b": 0.583
  },
  "Doln\u00ed Brann\u00e1 (CZ) | ECMWF": {
-  "a": 1.895,
-  "b": 0.484
+  "a": 1.892,
+  "b": 0.483
  },
  "Doln\u00ed Brann\u00e1 (CZ) | GFS": {
-  "a": 2.062,
-  "b": 0.462
+  "a": 2.061,
+  "b": 0.461
  },
  "Doln\u00ed Brann\u00e1 (CZ) | ICON": {
-  "a": 1.898,
-  "b": 0.623
+  "a": 1.899,
+  "b": 0.622
  },
  "Lety u Dob\u0159\u00ed\u0161e (CZ) | Average": {
-  "a": -0.327,
-  "b": 0.829
+  "a": -0.338,
+  "b": 0.833
  },
  "Lety u Dob\u0159\u00ed\u0161e (CZ) | ECMWF": {
-  "a": -0.537,
-  "b": 0.886
+  "a": -0.549,
+  "b": 0.889
  },
  "Lety u Dob\u0159\u00ed\u0161e (CZ) | GFS": {
-  "a": 0.12,
-  "b": 0.626
+  "a": 0.118,
+  "b": 0.629
  },
  "Lety u Dob\u0159\u00ed\u0161e (CZ) | ICON": {
-  "a": 0.204,
-  "b": 0.88
+  "a": 0.196,
+  "b": 0.883
  },
  "Medv\u011bd\u00edn, \u0160pindler\u016fv Ml\u00fdn (CZ) | Average": {
-  "a": 2.88,
-  "b": 0.591
+  "a": 2.862,
+  "b": 0.595
  },
  "Medv\u011bd\u00edn, \u0160pindler\u016fv Ml\u00fdn (CZ) | ECMWF": {
-  "a": 3.31,
-  "b": 0.506
+  "a": 3.295,
+  "b": 0.509
  },
  "Medv\u011bd\u00edn, \u0160pindler\u016fv Ml\u00fdn (CZ) | GFS": {
-  "a": 3.643,
-  "b": 0.47
+  "a": 3.616,
+  "b": 0.477
  },
  "Medv\u011bd\u00edn, \u0160pindler\u016fv Ml\u00fdn (CZ) | ICON": {
-  "a": 2.796,
-  "b": 0.583
+  "a": 2.787,
+  "b": 0.585
  },
  "Praha, Ostrovn\u00ed (CZ) | Average": {
-  "a": 1.317,
-  "b": 0.86
+  "a": 1.313,
+  "b": 0.861
  },
  "Praha, Ostrovn\u00ed (CZ) | ECMWF": {
-  "a": 1.024,
-  "b": 0.932
+  "a": 1.029,
+  "b": 0.929
  },
  "Praha, Ostrovn\u00ed (CZ) | GFS": {
-  "a": 1.733,
-  "b": 0.685
+  "a": 1.73,
+  "b": 0.686
  },
  "Praha, Ostrovn\u00ed (CZ) | ICON": {
-  "a": 2.115,
-  "b": 0.803
+  "a": 2.11,
+  "b": 0.804
  },
  "Tarifa (ES) | Average": {
-  "a": 3.626,
-  "b": 0.904
+  "a": 3.565,
+  "b": 0.908
  },
  "Tarifa (ES) | ECMWF": {
-  "a": 3.56,
-  "b": 1.11
+  "a": 3.51,
+  "b": 1.114
  },
  "Tarifa (ES) | GFS": {
-  "a": 4.65,
-  "b": 0.668
+  "a": 4.578,
+  "b": 0.671
  },
  "Tarifa (ES) | ICON": {
-  "a": 4.821,
-  "b": 0.764
+  "a": 4.759,
+  "b": 0.768
  }
 }
